@@ -20,7 +20,7 @@ const TIERS: Tier[] = [
     price: "$0",
     cadence: "/mo",
     cta: "Start practicing",
-    href: "/certs",
+    href: "/certifications",
     features: ["All practice sets", "Quick notes", "Explanations for every answer"],
   },
   {

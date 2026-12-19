@@ -69,7 +69,7 @@ export default async function CertRoadmapPage({ params }: { params: { slug: stri
             icon={ClipboardList}
             title="No roadmap yet — questions haven't been written for this certification."
             action={
-              <Link href="/certs" className="text-sm font-medium text-brand hover:underline">
+              <Link href="/certifications" className="text-sm font-medium text-brand hover:underline">
                 Browse other certifications
               </Link>
             }
