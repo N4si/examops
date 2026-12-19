@@ -2,20 +2,8 @@ import type { CSSProperties } from "react"
 
 import { cn } from "@/lib/utils"
 
-// Local SVGs in public/vendors/ — kept in sync with VendorLogo's known-vendor
-// list (src/components/vendor-logo.tsx). Falls back to the vendor's first
-// initial when no logo file exists for the slug.
-const KNOWN_VENDORS = new Set([
-  "aws",
-  "azure",
-  "gcp",
-  "kubernetes",
-  "docker",
-  "github",
-  "hashicorp",
-  "terraform",
-])
-
+// Initial-letter vendor tile. Replaced by official logos (ui-x/brand-images)
+// in the new design; kept until the old home page is removed.
 const SIZES = {
   sm: { box: 32, icon: 18, text: "text-sm" },
   md: { box: 48, icon: 28, text: "text-lg" },
@@ -33,8 +21,8 @@ export function VendorBadge({
   brandColor: string
   size?: keyof typeof SIZES
 }) {
-  const { box, icon, text } = SIZES[size]
-  const hasLogo = Boolean(slug) && KNOWN_VENDORS.has(slug)
+  const { box, text } = SIZES[size]
+  void slug
 
   return (
     <div
@@ -49,18 +37,7 @@ export function VendorBadge({
       }
       aria-hidden="true"
     >
-      {hasLogo ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={`/vendors/${slug}.svg`}
-          alt=""
-          width={icon}
-          height={icon}
-          style={{ width: icon, height: icon, objectFit: "contain" }}
-        />
-      ) : (
-        <span className="font-bold">{vendor.charAt(0).toUpperCase()}</span>
-      )}
+      <span className="font-bold">{vendor.charAt(0).toUpperCase()}</span>
     </div>
   )
 }
