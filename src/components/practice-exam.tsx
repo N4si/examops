@@ -652,17 +652,17 @@ export function PracticeExam({
                     >
                       {i + 1}
                     </span>
-                    <span className="flex-1">{option}</span>
-                    {state === "incorrect" && (
-                      <span className="ml-auto shrink-0 text-sm font-semibold text-[#B91C1C]">
-                        Your answer
-                      </span>
-                    )}
-                    {state === "correct" && (
-                      <span className="ml-auto shrink-0 text-sm font-semibold text-[#15803D]">
-                        {isSelected ? "Your answer · correct" : "Correct answer"}
-                      </span>
-                    )}
+                    <span className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                      <span className="flex-1">{option}</span>
+                      {state === "incorrect" && (
+                        <span className="text-sm font-semibold text-[#B91C1C] sm:shrink-0">Your answer</span>
+                      )}
+                      {state === "correct" && (
+                        <span className="text-sm font-semibold text-[#15803D] sm:shrink-0">
+                          {isSelected ? "Your answer · correct" : "Correct answer"}
+                        </span>
+                      )}
+                    </span>
                   </button>
                 )
               })}
