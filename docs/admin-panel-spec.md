@@ -1,10 +1,11 @@
 # ExamOps — Admin Panel Spec
 
 ## Auth
-Single-admin, cookie-based, no user accounts/RBAC yet (real auth comes later with real users).
-- `ADMIN_PASSWORD` env var.
-- `/admin/login` — password form, POST to `/api/admin/login`, sets an httpOnly `admin_session` cookie equal to the password on success.
-- Middleware protects `/admin/*` and `/api/admin/*`, redirecting to `/admin/login` (pages) or 401 (API) if the cookie doesn't match.
+Admins are regular Auth.js users on an email allowlist. There is no admin password and no separate admin login page.
+- `ADMIN_EMAILS` env var: comma-separated, case-insensitive. Empty or missing means nobody is an admin.
+- A user is an admin only if they are signed in, their email is in `ADMIN_EMAILS`, **and** they have a Google account linked (signed in with Google at least once). An allowlisted email that has only signed in with GitHub is not an admin.
+- Middleware (edge, no DB) turns away `/admin/*` and `/api/admin/*` requests that have no session cookie: pages redirect to `/login?callbackUrl=...`, API routes get 401. A cookie alone proves nothing.
+- The real check runs in the Node.js runtime: every admin page calls `requireAdminPage()` and every admin API handler calls `requireAdminApi()` (`src/lib/admin-auth.ts`). Signed-out users are sent to `/login` (pages) or get 401 (API); signed-in non-admins are sent to `/` (pages) or get 403 (API).
 
 ## Pages
 - `/admin` — dashboard: list all certifications with question counts, links to "Add question" and "Bulk upload".
@@ -22,10 +23,10 @@ Single-admin, cookie-based, no user accounts/RBAC yet (real auth comes later wit
 
 ## Verification (do this yourself before reporting back)
 Using Playwright against the local dev server:
-1. Log in at `/admin/login` with the env password, confirm redirect to `/admin`.
+1. With your email in `ADMIN_EMAILS`, sign in with Google and confirm `/admin` loads. Signed in with a non-allowlisted account, confirm `/admin` redirects to `/` and `/api/admin/*` returns 403.
 2. Add one question via `/admin/questions/new`, confirm it appears in the DB and the dashboard's count updates.
 3. Bulk upload a small 2-question JSON array, confirm both are created.
-4. Hit `/admin` with no session cookie, confirm redirect to login.
+4. Hit `/admin` with no session cookie, confirm redirect to `/login`; hit `/api/admin/questions` with no session cookie, confirm 401.
 5. Screenshot the dashboard and the new-question form.
 
 Report back with a summary and screenshots, same format as your last few updates.

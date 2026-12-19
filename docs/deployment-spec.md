@@ -50,7 +50,7 @@ AUTH_GOOGLE_SECRET=<from step 4>
 AUTH_GITHUB_ID=<from step 4>
 AUTH_GITHUB_SECRET=<from step 4>
 NEXT_PUBLIC_SITE_URL=https://<your-domain>
-ADMIN_PASSWORD=<pick a strong one, different from dev>
+ADMIN_EMAILS=<comma-separated admin emails; each must sign in with Google>
 ANTHROPIC_API_KEY=<if you plan to use AI features later; else skip>
 ```
 
@@ -126,7 +126,7 @@ Run these after `vercel deploy --prod` succeeds.
 5. Sign in with Google — redirects to `/dashboard`, `users` row appears in Neon.
 6. Sign in with GitHub — same, different provider row in `accounts`.
 7. Take a practice exam signed in — `ExamAttempt` row appears with your userId, `DailyActivity` upserts.
-8. `/admin/login` → sign in with production `ADMIN_PASSWORD` → admin panel loads.
+8. Sign in with Google as an email listed in `ADMIN_EMAILS` → `/admin` loads. Signed in as any other user → `/admin` redirects to `/`. Signed out → `/admin` redirects to `/login`.
 9. `/sitemap.xml` and `/robots.txt` return correct content with production URLs (not localhost).
 10. `curl -I https://<your-domain>/opengraph-image` returns a 200 image response.
 11. Confirm no errors in Vercel's Runtime Logs during any of the above.
