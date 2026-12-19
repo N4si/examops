@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { LogoMark } from "@/components/brand/logo-mark"
+import { Logo } from "@/components/brand/logo"
 
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -35,7 +35,7 @@ export function MarketingFooter() {
     <footer className="border-t border-border/60">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <Link href="/" aria-label="ExamOps home" className="inline-block text-foreground">
-          <LogoMark withWordmark />
+          <Logo />
         </Link>
         <div className="mt-8 grid grid-cols-2 gap-8 sm:grid-cols-3">
           {COLUMNS.map((column) => (
