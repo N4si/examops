@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test"
+
+// CLF-C02 practice set seeded in the local Docker database (65 questions).
+const SET_ID = process.env.E2E_PRACTICE_SET_ID ?? "d7a3e786-dd85-461f-acee-c0fbf268971f"
+
+test.describe("practice player, signed out", () => {
+  test.beforeEach(async ({ page, context }) => {
+    await context.clearCookies()
+    await page.goto(`/practice/${SET_ID}`)
+    await page.getByRole("button", { name: "Start practice" }).click()
+    await expect(page.getByText("Question 1 of 65")).toBeVisible()
+  })
+
+  test("keyboard answers and moves, but checking needs sign-in", async ({ page }) => {
+    const options = page.getByRole("group", { name: /.+/ }).filter({ has: page.locator("button[aria-pressed]") }).getByRole("button")
+    const first = options.first()
+    await expect(first).toHaveAttribute("aria-pressed", "false")
+
+    await page.keyboard.press("1")
+    await expect(first).toHaveAttribute("aria-pressed", "true")
+
+    await expect(page.getByText("Sign in to check your answers and see explanations.")).toBeVisible()
+    const signIn = page.getByRole("link", { name: "Sign in", exact: true })
+    await expect(signIn).toHaveCount(1)
+    const href = await signIn.getAttribute("href")
+    expect(href).not.toBeNull()
+    expect(href!.startsWith("/login?callbackUrl=")).toBe(true)
+    expect(decodeURIComponent(href!.slice("/login?callbackUrl=".length))).toBe(`/practice/${SET_ID}`)
+
+    await expect(page.getByRole("button", { name: "Check answer" })).toHaveCount(0)
+
+    await page.keyboard.press("ArrowRight")
+    await expect(page.getByText("Question 2 of 65")).toBeVisible()
+  })
+
+  test("F toggles the flag", async ({ page }) => {
+    const flag = page.getByRole("banner").getByRole("button", { name: /^Flag(ged)?$/ })
+    await expect(flag).toHaveAttribute("aria-pressed", "false")
+    await page.keyboard.press("f")
+    await expect(flag).toHaveAttribute("aria-pressed", "true")
+    await expect(flag).toHaveText("Flagged")
+    await page.keyboard.press("F")
+    await expect(flag).toHaveAttribute("aria-pressed", "false")
+  })
+
+  test("ArrowLeft on the first question stays on question 1", async ({ page }) => {
+    await page.keyboard.press("ArrowLeft")
+    await expect(page.getByText("Question 1 of 65")).toBeVisible()
+  })
+})
