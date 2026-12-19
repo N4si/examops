@@ -6,29 +6,30 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #f6f7fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f3f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f3f9;
+  --muted-foreground: #5b6478;
+  --accent: #eef0ff;
+  --accent-foreground: #0f172a;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: #e4e7ef;
+  --input: #e4e7ef;
   --ring: var(--brand);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
+  /* Buttons and inputs use rounded-lg (= --radius, 10px); cards use rounded-2xl (16px). */
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -39,28 +40,37 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  /* Marketing accent — Tailwind indigo-500. Swap this one value to rebrand. */
-  --brand: oklch(0.585 0.233 277.117);
+  /* Signal color (docs/ux-redesign.md section 2). In dark, primary stays the
+     fill color and brand switches to the lighter text color. */
+  --brand: #4f46e5;
+  --signal-soft: #eef0ff;
+  --midnight: #0b1020;
+  --strong: #14b8a6;
+  --strong-text: #0f766e;
+  --weak: #f59e0b;
+  --weak-text: #b45309;
+  --incorrect: #ef4444;
+  --mock: #0284c7;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #070b17;
+  --foreground: #e8ebf5;
+  --card: #0e1426;
+  --card-foreground: #e8ebf5;
+  --popover: #0e1426;
+  --popover-foreground: #e8ebf5;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #161d33;
+  --secondary-foreground: #e8ebf5;
+  --muted: #161d33;
+  --muted-foreground: #9aa3bf;
+  --accent: rgba(99, 102, 241, 0.2);
+  --accent-foreground: #e8ebf5;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
   --ring: var(--brand);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -75,6 +85,16 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  --brand: #818cf8;
+  --signal-soft: rgba(99, 102, 241, 0.2);
+  --midnight: #070b17;
+  --strong: #2dd4bf;
+  --strong-text: #2dd4bf;
+  --weak: #fbbf24;
+  --weak-text: #fbbf24;
+  --incorrect: #f87171;
+  --mock: #38bdf8;
 }
 
 @theme inline {
@@ -114,11 +134,43 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-brand: var(--brand);
+  --color-signal-soft: var(--signal-soft);
+  --color-midnight: var(--midnight);
+  --color-strong: var(--strong);
+  --color-strong-text: var(--strong-text);
+  --color-weak: var(--weak);
+  --color-weak-text: var(--weak-text);
+  --color-incorrect: var(--incorrect);
+  --color-mock: var(--mock);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Dark dot-grid band for the homepage hero and the cert header. It stays
+     midnight in both themes, so text inside it is always light. */
+  .hero-band {
+    isolation: isolate;
+    background-color: var(--midnight);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #ffffff;
+    --foreground: #ffffff;
+    --muted-foreground: #c7cbe0;
+    --border: rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

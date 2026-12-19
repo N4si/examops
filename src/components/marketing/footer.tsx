@@ -1,8 +1,13 @@
+import Link from "next/link"
+
+import { LogoMark } from "@/components/brand/logo-mark"
+
 const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Product",
     links: [
       { label: "Certifications", href: "/certs" },
+      { label: "Roadmaps", href: "/roadmaps" },
       { label: "Pricing", href: "/pricing" },
       { label: "Practice", href: "/certs" },
     ],
@@ -29,7 +34,10 @@ export function MarketingFooter() {
   return (
     <footer className="border-t border-border/60">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        <Link href="/" aria-label="ExamOps home" className="inline-block text-foreground">
+          <LogoMark withWordmark />
+        </Link>
+        <div className="mt-8 grid grid-cols-2 gap-8 sm:grid-cols-3">
           {COLUMNS.map((column) => (
             <div key={column.title} className="flex flex-col gap-3">
               <h3 className="text-sm font-medium text-foreground">{column.title}</h3>
