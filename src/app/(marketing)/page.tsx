@@ -29,17 +29,17 @@ const EXAMPLE_DOMAINS = [
   { name: "Billing, Pricing, and Support", pct: 58, weak: true },
 ]
 
-const STEPS = [
+const STEPS: { n: string; title: string; body: string; soon?: boolean }[] = [
   { n: "01", title: "Read", body: "Short notes for every exam objective, linked to the official docs." },
-  { n: "02", title: "Drill", body: "Ten-question drills by topic, with an explanation after each answer." },
-  { n: "03", title: "Revise", body: "Flashcards and a deck of every question you missed." },
+  { n: "02", title: "Drill", body: "Ten-question drills by topic, with an explanation after each answer.", soon: true },
+  { n: "03", title: "Revise", body: "Flashcards and a deck of every question you missed.", soon: true },
   { n: "04", title: "Test", body: "Timed mock exams at the real length, scored by domain." },
 ]
 
 const TRUST = [
   { title: "Original questions only", body: "Written from the official exam guide. No exam dumps, ever." },
   { title: "Reviewed by a person", body: "Every question is checked against its source before it goes live." },
-  { title: "Spot an error? Report it", body: "Each question has a report button, and fixes go into the changelog." },
+  { title: "Spot an error? Report it", body: "Each question has a report button, so you can flag a mistake." },
 ]
 
 export default async function HomePage() {
@@ -141,7 +141,14 @@ export default async function HomePage() {
               className="flex flex-col gap-2.5 rounded-[14px] border border-midnight-border bg-midnight-surface p-[22px]"
             >
               <span className="font-mono text-xs text-link">{s.n}</span>
-              <h3 className="text-[17px] font-semibold text-white">{s.title}</h3>
+              <h3 className="flex flex-wrap items-center gap-2 text-[17px] font-semibold text-white">
+                {s.title}
+                {s.soon && (
+                  <span className="rounded-full bg-midnight-border px-2 py-0.5 text-xs font-semibold text-[#C3CAD9]">
+                    Coming soon
+                  </span>
+                )}
+              </h3>
               <p className="text-sm leading-[1.55] text-[#C3CAD9]">{s.body}</p>
             </li>
           ))}
