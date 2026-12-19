@@ -1,117 +1,95 @@
 "use client"
 
-import { Flag, HelpCircle } from "lucide-react"
+import Link from "next/link"
+import { Flag } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@/components/ui/popover"
+import { LogoMark } from "@/components/brand/logo"
 import { cn } from "@/lib/utils"
 
-const SHORTCUTS = [
-  { key: "1-4", action: "Select an option" },
-  { key: "F", action: "Flag this question" },
-  { key: "N", action: "Next question" },
-  { key: "P", action: "Previous question" },
-  { key: "?", action: "Show this help" },
-]
-
-const DOMAIN_CHART_VARS = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"]
-
-export function domainColorVar(domain: string) {
-  let hash = 0
-  for (let i = 0; i < domain.length; i++) {
-    hash = (hash * 31 + domain.charCodeAt(i)) >>> 0
-  }
-  return DOMAIN_CHART_VARS[hash % DOMAIN_CHART_VARS.length]
-}
-
+// Player top bar (docs/design/final/practice.html): mark, exam context,
+// question count, timer, Flag, Exit, and a progress bar along the bottom.
 export function PracticeExamHeader({
-  certName,
+  contextLabel,
   current,
   total,
-  domain,
   timerLabel,
+  timerLabelA11y,
   isOverTime,
   isFlagged,
   onToggleFlag,
-  shortcutsOpen,
-  onShortcutsOpenChange,
+  exitHref,
 }: {
-  certName: string
+  contextLabel: string
   current: number
   total: number
-  domain: string
   timerLabel: string
+  timerLabelA11y: string
   isOverTime: boolean
-  isFlagged: boolean
-  onToggleFlag: () => void
-  shortcutsOpen: boolean
-  onShortcutsOpenChange: (open: boolean) => void
+  isFlagged?: boolean
+  onToggleFlag?: () => void
+  exitHref: string
 }) {
-  const colorVar = domainColorVar(domain)
+  const progress = total > 0 ? Math.round((current / total) * 100) : 0
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <p className="text-xs text-muted-foreground">{certName}</p>
-        <p className="text-sm font-medium">
-          Question {current} of {total}
-        </p>
-        <span
-          className="rounded-full px-2.5 py-0.5 text-xs font-medium"
-          style={{
-            backgroundColor: `color-mix(in oklch, var(--${colorVar}) 20%, transparent)`,
-            color: `var(--${colorVar})`,
-          }}
-        >
-          {domain}
-        </span>
-      </div>
-      <div className="flex items-center gap-2">
-        <span
-          className={cn(
-            "font-mono text-sm tabular-nums",
-            isOverTime ? "font-semibold text-destructive" : "text-muted-foreground"
-          )}
-        >
-          {timerLabel}
-        </span>
-        <Popover open={shortcutsOpen} onOpenChange={onShortcutsOpenChange}>
-          <PopoverTrigger
-            render={
-              <Button variant="ghost" size="icon-sm" aria-label="Keyboard shortcuts" />
-            }
+    <header className="border-b border-border bg-white">
+      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
+        <div className="flex min-w-0 items-center gap-4">
+          <Link href="/" aria-label="ExamOps home" className="inline-flex rounded-md">
+            <LogoMark size={30} />
+          </Link>
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <span className="truncate font-mono text-xs text-[#64748B]">{contextLabel}</span>
+            <span className="text-base font-semibold">
+              Question {current} of {total}
+            </span>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 sm:gap-4">
+          <span
+            className={cn(
+              "font-mono text-[15px] tabular-nums",
+              isOverTime ? "font-semibold text-incorrect" : "text-[#334155]"
+            )}
+            role="timer"
+            aria-label={timerLabelA11y}
           >
-            <HelpCircle className="size-4" />
-          </PopoverTrigger>
-          <PopoverContent align="end">
-            <PopoverTitle>Keyboard shortcuts</PopoverTitle>
-            <ul className="flex flex-col gap-1.5">
-              {SHORTCUTS.map((s) => (
-                <li key={s.key} className="flex items-center justify-between gap-4">
-                  <span className="text-muted-foreground">{s.action}</span>
-                  <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs">
-                    {s.key}
-                  </kbd>
-                </li>
-              ))}
-            </ul>
-          </PopoverContent>
-        </Popover>
-        <Button
-          variant={isFlagged ? "default" : "outline"}
-          size="sm"
-          onClick={onToggleFlag}
-          className={cn(isFlagged && "bg-yellow-500 text-black hover:bg-yellow-500/90")}
-        >
-          <Flag className="size-4" />
-          {isFlagged ? "Flagged" : "Flag"}
-        </Button>
+            {timerLabel}
+          </span>
+          {onToggleFlag && (
+            <button
+              type="button"
+              onClick={onToggleFlag}
+              aria-pressed={isFlagged}
+              className={cn(
+                "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3.5 text-sm",
+                isFlagged
+                  ? "border-flag bg-[#FFFBEB] font-semibold text-[#92400E]"
+                  : "border-input bg-white hover:bg-muted"
+              )}
+            >
+              <Flag className="size-4" aria-hidden="true" />
+              {isFlagged ? "Flagged" : "Flag"}
+            </button>
+          )}
+          <Link
+            href={exitHref}
+            className="inline-flex h-9 items-center rounded-lg border border-input bg-white px-3.5 text-sm hover:bg-muted"
+          >
+            Exit
+          </Link>
+        </div>
       </div>
-    </div>
+      <div
+        className="h-1 bg-border"
+        role="progressbar"
+        aria-label="Progress through the questions"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={current}
+      >
+        <div className="h-1 bg-signal transition-[width]" style={{ width: `${progress}%` }} />
+      </div>
+    </header>
   )
 }

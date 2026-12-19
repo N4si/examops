@@ -1,65 +1,48 @@
 import Link from "next/link"
 
-import { LogoMark } from "@/components/brand/logo-mark"
+import { Logo } from "@/components/brand/logo"
+import { cn } from "@/lib/utils"
 
-const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
-  {
-    title: "Product",
-    links: [
-      { label: "Certifications", href: "/certs" },
-      { label: "Roadmaps", href: "/roadmaps" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Practice", href: "/certs" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy", href: "/privacy" },
-      { label: "Terms", href: "/terms" },
-    ],
-  },
+const LINKS = [
+  { label: "About", href: "/about" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Contact", href: "/contact" },
 ]
 
-export function MarketingFooter() {
-  const year = new Date().getFullYear()
-
+export function MarketingFooter({ tone = "dark" }: { tone?: "light" | "dark" }) {
+  const dark = tone === "dark"
   return (
-    <footer className="border-t border-border/60">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="ExamOps home" className="inline-block text-foreground">
-          <LogoMark withWordmark />
+    <footer
+      className={cn(
+        "border-t",
+        dark ? "surface-midnight border-midnight-border" : "border-border bg-white"
+      )}
+    >
+      <div
+        className={cn(
+          "mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-6 py-7 text-sm",
+          dark ? "text-[#8B93AB]" : "text-[#475569]"
+        )}
+      >
+        <Link href="/" aria-label="ExamOps home" className="rounded-md">
+          <Logo variant={dark ? "dark" : "light"} size={22} className="text-[15px]" />
         </Link>
-        <div className="mt-8 grid grid-cols-2 gap-8 sm:grid-cols-3">
-          {COLUMNS.map((column) => (
-            <div key={column.title} className="flex flex-col gap-3">
-              <h3 className="text-sm font-medium text-foreground">{column.title}</h3>
-              <ul className="flex flex-col gap-2">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-[22px]">
+          {LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn("rounded-sm", dark ? "hover:text-[#C3CAD9]" : "hover:text-ink")}
+            >
+              {link.label}
+            </Link>
           ))}
-        </div>
-
-        <div className="mt-12 border-t border-border/60 pt-6 text-sm text-muted-foreground">
-          © {year} ExamOps. All rights reserved.
-        </div>
+        </nav>
+        <p className="max-w-md">
+          ExamOps is not affiliated with or endorsed by any certification vendor. All trademarks belong to their
+          owners.
+        </p>
       </div>
     </footer>
   )

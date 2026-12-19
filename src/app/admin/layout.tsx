@@ -1,7 +1,6 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 
-import { ThemeToggle } from "@/components/theme-toggle"
 import { requireAdminPage } from "@/lib/admin-auth"
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
@@ -14,7 +13,6 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <Link href="/admin" className="text-base font-semibold tracking-tight">
             ExamOps Admin
           </Link>
-          <ThemeToggle />
         </div>
       </header>
       <div className="flex-1">{children}</div>

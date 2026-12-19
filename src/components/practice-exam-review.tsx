@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 
-import { Button } from "@/components/ui/button"
+import { ButtonX } from "@/components/ui-x/button"
 import { cn } from "@/lib/utils"
 
 export type ReviewQuestionSummary = {
@@ -37,8 +37,8 @@ export function PracticeExamReview({
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Review your answers</h1>
-        <p className="mt-1 text-muted-foreground">
+        <h1 className="font-heading text-2xl font-bold tracking-[-0.02em]">Review your answers</h1>
+        <p className="mt-1 text-[#475569]">
           {questions.length - unansweredCount} of {questions.length} answered
           {unansweredCount > 0 && ` · ${unansweredCount} unanswered`}
         </p>
@@ -50,17 +50,17 @@ export function PracticeExamReview({
             key={q.index}
             type="button"
             onClick={() => onJump(q.index)}
-            className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-4 text-left transition-colors hover:border-foreground/20 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            className="flex items-center justify-between gap-3 rounded-xl border border-border bg-white p-4 text-left transition-colors hover:border-[#CBD5E1]"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="shrink-0 text-sm font-medium text-muted-foreground">
+              <span className="shrink-0 font-mono text-sm text-[#64748B]">
                 {q.index + 1}
               </span>
               <span className="truncate text-sm">{q.text}</span>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {q.flagged && (
-                <span className="rounded-full border border-yellow-500 bg-yellow-500/10 px-2 py-0.5 text-xs">
+                <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-xs font-semibold text-[#92400E]">
                   Flagged
                 </span>
               )}
@@ -68,8 +68,8 @@ export function PracticeExamReview({
                 className={cn(
                   "rounded-full border px-2 py-0.5 text-xs",
                   q.answered
-                    ? "border-brand bg-brand/20 text-foreground"
-                    : "border-border text-muted-foreground"
+                    ? "border-transparent bg-signal-soft font-semibold text-signal-link"
+                    : "border-border text-[#475569]"
                 )}
               >
                 {q.answered ? "Answered" : "Unanswered"}
@@ -80,7 +80,7 @@ export function PracticeExamReview({
       </div>
 
       {confirmingSubmit && unansweredCount > 0 && (
-        <div className="rounded-lg border border-yellow-500 bg-yellow-500/10 p-4">
+        <div className="rounded-xl border border-flag bg-[#FFFBEB] p-4">
           <p className="text-sm font-medium">
             You have {unansweredCount} unanswered question{unansweredCount === 1 ? "" : "s"}.
           </p>
@@ -88,20 +88,20 @@ export function PracticeExamReview({
             Submit anyway, or go back and finish them first?
           </p>
           <div className="mt-3 flex gap-2">
-            <Button variant="outline" onClick={() => setConfirmingSubmit(false)}>
+            <ButtonX variant="secondary" onClick={() => setConfirmingSubmit(false)}>
               Go back
-            </Button>
-            <Button onClick={onSubmit} disabled={submitting}>
+            </ButtonX>
+            <ButtonX onClick={onSubmit} disabled={submitting}>
               {submitting ? "Submitting…" : "Submit anyway"}
-            </Button>
+            </ButtonX>
           </div>
         </div>
       )}
 
       {!confirmingSubmit && (
-        <Button size="lg" onClick={handleSubmitClick} disabled={submitting} className="mt-2">
+        <ButtonX size="lg" onClick={handleSubmitClick} disabled={submitting} className="mt-2">
           {submitting ? "Submitting…" : "Submit exam"}
-        </Button>
+        </ButtonX>
       )}
     </div>
   )

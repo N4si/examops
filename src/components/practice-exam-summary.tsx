@@ -1,10 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { ButtonX } from "@/components/ui-x/button"
 import { cn } from "@/lib/utils"
 
 export type DomainStat = { domain: string; correct: number; total: number }
@@ -26,7 +24,6 @@ export function PracticeExamSummary({
   correctCount,
   totalCount,
   passingScore,
-  brandColor,
   domainStats,
   elapsedSeconds,
   missedQuestions,
@@ -35,7 +32,6 @@ export function PracticeExamSummary({
   correctCount: number
   totalCount: number
   passingScore: number | null
-  brandColor: string
   domainStats: DomainStat[]
   elapsedSeconds: number
   missedQuestions: MissedQuestion[]
@@ -47,47 +43,44 @@ export function PracticeExamSummary({
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-8">
-      <Card>
-        <CardContent className="flex flex-col items-center gap-3 py-8 text-center">
-          <p className="text-5xl font-semibold tracking-tight">
+      <section className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-white px-6 py-10 text-center">
+          <h1 className="sr-only">Your results</h1>
+          <p className="font-heading text-5xl font-bold tracking-[-0.02em]">
             {correctCount} / {totalCount}
           </p>
-          <p className="text-lg text-muted-foreground">{percent}%</p>
+          <p className="font-heading text-lg text-[#475569]">{percent}%</p>
           {passed !== null && (
             <span
               className={cn(
                 "rounded-full px-3 py-1 text-sm font-medium",
-                passed
-                  ? "bg-green-600/10 text-green-600"
-                  : "bg-destructive/10 text-destructive"
+                passed ? "bg-[#DCFCE7] text-[#166534]" : "bg-[#FEE2E2] text-[#991B1B]"
               )}
             >
               {passed ? "Pass" : "Not yet passing"} · {passingScore}% required
             </span>
           )}
-          <p className="text-sm text-muted-foreground">
-            Time taken: {formatTime(elapsedSeconds)}
+          <p className="font-mono text-sm text-[#475569]">
+            Time taken {formatTime(elapsedSeconds)}
           </p>
-        </CardContent>
-      </Card>
+      </section>
 
       {domainStats.length > 0 && (
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-medium">Per-domain breakdown</h2>
+          <h2 className="font-heading text-xl font-bold">By domain</h2>
           {domainStats.map((stat) => {
             const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0
             return (
               <div key={stat.domain} className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between text-sm">
                   <span>{stat.domain}</span>
-                  <span className="text-muted-foreground">
+                  <span className="font-mono text-[#475569]">
                     {stat.correct}/{stat.total}
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-border">
                   <div
-                    className="h-full rounded-full transition-all"
-                    style={{ width: `${pct}%`, backgroundColor: brandColor }}
+                    className="h-full rounded-full bg-signal transition-all"
+                    style={{ width: `${pct}%` }}
                   />
                 </div>
               </div>
@@ -98,20 +91,20 @@ export function PracticeExamSummary({
 
       {missedQuestions.length > 0 && (
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-medium">Missed questions</h2>
+          <h2 className="font-heading text-xl font-bold">Missed questions</h2>
           <div className="flex flex-col gap-2">
             {missedQuestions.map((q, i) => (
-              <Card key={i}>
-                <CardContent className="flex flex-col gap-2 py-4">
+              <div key={i} className="flex flex-col gap-2 rounded-xl border border-border bg-white p-4">
                   <button
                     type="button"
                     onClick={() => setExpandedIndex(expandedIndex === i ? null : i)}
-                    className="flex items-start justify-between gap-3 text-left"
+                    aria-expanded={expandedIndex === i}
+                    className="flex items-start justify-between gap-3 rounded-md text-left"
                   >
                     <span className="text-sm">
                       {q.text.length > 120 ? `${q.text.slice(0, 120)}…` : q.text}
                     </span>
-                    <span className="shrink-0 text-sm font-medium text-brand">
+                    <span className="shrink-0 text-sm font-semibold text-link">
                       {expandedIndex === i ? "Hide" : "Review answer"}
                     </span>
                   </button>
@@ -125,9 +118,8 @@ export function PracticeExamSummary({
                             <div
                               key={option}
                               className={cn(
-                                "rounded-md border p-2 text-sm",
-                                isRight &&
-                                  "border-green-600 bg-green-50 dark:bg-green-950"
+                                "rounded-lg border border-border p-2.5 text-sm",
+                                isRight && "border-2 border-correct bg-correct-soft"
                               )}
                             >
                               {option}
@@ -135,26 +127,25 @@ export function PracticeExamSummary({
                           )
                         })}
                       </div>
-                      <p className="text-sm text-muted-foreground">{q.explanation}</p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-[#334155]">{q.explanation}</p>
+                      <p className="text-sm text-[#334155]">
                         {q.detailedExplanation}
                       </p>
                     </div>
                   )}
-                </CardContent>
-              </Card>
+              </div>
             ))}
           </div>
         </div>
       )}
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Button onClick={onRetake} className="flex-1">
+        <ButtonX onClick={onRetake} className="flex-1">
           Retake this exam
-        </Button>
-        <Button variant="outline" render={<Link href="/certs" />} className="flex-1">
-          Try another cert
-        </Button>
+        </ButtonX>
+        <ButtonX href="/certifications" variant="secondary" className="flex-1">
+          Try another certification
+        </ButtonX>
       </div>
     </div>
   )

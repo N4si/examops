@@ -77,11 +77,11 @@ Also: add `export const runtime = "nodejs"` to the top of `src/app/api/auth/[...
 - New: `vercel.json`
   ```json
   {
-    "buildCommand": "prisma generate && prisma migrate deploy && next build",
+    "buildCommand": "bash scripts/vercel-build.sh",
     "installCommand": "npm install"
   }
   ```
-  `migrate deploy` (not `migrate dev`) runs pending migrations against production without prompts.
+  `scripts/vercel-build.sh` runs `prisma migrate deploy` (not `migrate dev`) for production builds, and for preview builds only when `DATABASE_URL` is set and does not contain `PRODUCTION_DB_HOST` (the production Neon endpoint ID, set for the Preview environment). Without `PRODUCTION_DB_HOST` a preview skips migrations. Dry-run tests: `src/lib/vercel-build.test.ts`.
 
 - Update `.env.example` — remove `AUTH_URL` (Vercel injects it automatically as `VERCEL_URL`, and Auth.js v5 reads `AUTH_URL` from that fallback). Actually keep it for clarity but note it's overridden in production.
 

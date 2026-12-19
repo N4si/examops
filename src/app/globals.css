@@ -3,101 +3,85 @@
 @import "shadcn/tailwind.css";
 @plugin "@tailwindcss/typography";
 
+/* No dark app theme yet (docs/design/final/brand.html). Keeping the class-based
+   variant means the dark: classes inside shadcn components only apply under a
+   .dark ancestor, which nothing sets, instead of following the OS setting. */
 @custom-variant dark (&:is(.dark *));
 
+/* ExamOps palette (docs/design/final/brand.html). */
+@theme {
+  --color-signal: #4f46e5;
+  --color-signal-hover: #4338ca;
+  --color-signal-link: #4338ca;
+  --color-signal-soft: #eef2ff;
+  --color-ink: #0f172a;
+  --color-midnight: #0b1020;
+  --color-midnight-surface: #121a2e;
+  --color-midnight-border: #1e2740;
+  --color-paper: #f8fafc;
+  --color-correct: #16a34a;
+  --color-correct-soft: #f0fdf4;
+  --color-incorrect: #dc2626;
+  --color-incorrect-soft: #fef2f2;
+  --color-flag: #f59e0b;
+}
+
+/* Semantic tokens used by the shadcn components. Default = light "Paper" (all
+   learning screens). .surface-midnight re-points them for the dark marketing
+   pages, so the same components render correctly on both. */
 :root {
-  --background: #f6f7fb;
-  --foreground: #0f172a;
+  --background: #f8fafc; /* paper */
+  --foreground: #0f172a; /* ink */
   --card: #ffffff;
   --card-foreground: #0f172a;
   --popover: #ffffff;
   --popover-foreground: #0f172a;
-  --primary: #4f46e5;
+  --primary: #4f46e5; /* signal */
   --primary-foreground: #ffffff;
-  --secondary: #f1f3f9;
+  --secondary: #f1f5f9;
   --secondary-foreground: #0f172a;
-  --muted: #f1f3f9;
-  --muted-foreground: #5b6478;
-  --accent: #eef0ff;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569; /* muted text */
+  --accent: #eef2ff; /* signal soft */
   --accent-foreground: #0f172a;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #e4e7ef;
-  --input: #e4e7ef;
-  --ring: var(--brand);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  /* Buttons and inputs use rounded-lg (= --radius, 10px); cards use rounded-2xl (16px). */
+  --destructive: #dc2626;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #4f46e5;
+  --link: #4338ca;
+  --link-hover: #312e81;
+  /* Buttons and inputs use rounded-lg (10px); cards use rounded-2xl (16px). */
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-
-  /* Signal color (docs/ux-redesign.md section 2). In dark, primary stays the
-     fill color and brand switches to the lighter text color. */
-  --brand: #4f46e5;
-  --signal-soft: #eef0ff;
-  --midnight: #0b1020;
-  --strong: #14b8a6;
-  --strong-text: #0f766e;
-  --weak: #f59e0b;
-  --weak-text: #b45309;
-  --incorrect: #ef4444;
-  --mock: #0284c7;
 }
 
-.dark {
-  --background: #070b17;
-  --foreground: #e8ebf5;
-  --card: #0e1426;
-  --card-foreground: #e8ebf5;
-  --popover: #0e1426;
-  --popover-foreground: #e8ebf5;
-  --primary: #4f46e5;
-  --primary-foreground: #ffffff;
-  --secondary: #161d33;
-  --secondary-foreground: #e8ebf5;
-  --muted: #161d33;
-  --muted-foreground: #9aa3bf;
-  --accent: rgba(99, 102, 241, 0.2);
-  --accent-foreground: #e8ebf5;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: var(--brand);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-
-  --brand: #818cf8;
-  --signal-soft: rgba(99, 102, 241, 0.2);
-  --midnight: #070b17;
-  --strong: #2dd4bf;
-  --strong-text: #2dd4bf;
-  --weak: #fbbf24;
-  --weak-text: #fbbf24;
-  --incorrect: #f87171;
-  --mock: #38bdf8;
+.surface-midnight {
+  color-scheme: dark;
+  --background: #0b1020;
+  --foreground: #e6e9f2;
+  --card: #121a2e;
+  --card-foreground: #e6e9f2;
+  --popover: #121a2e;
+  --popover-foreground: #e6e9f2;
+  --secondary: #1e2740;
+  --secondary-foreground: #e6e9f2;
+  --muted: #1e2740;
+  --muted-foreground: #c3cad9;
+  --accent: #1a2244;
+  --accent-foreground: #e6e9f2;
+  --border: #1e2740;
+  --input: #2e3a5c;
+  --ring: #a5b4fc;
+  --link: #a5b4fc;
+  --link-hover: #c7d2fe;
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 @theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -116,32 +100,14 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  /* Older components use brand for link-coloured text. */
+  --color-brand: var(--link);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-brand: var(--brand);
-  --color-signal-soft: var(--signal-soft);
-  --color-midnight: var(--midnight);
-  --color-strong: var(--strong);
-  --color-strong-text: var(--strong-text);
-  --color-weak: var(--weak);
-  --color-weak-text: var(--weak-text);
-  --color-incorrect: var(--incorrect);
-  --color-mock: var(--mock);
 }
 
 @layer utilities {
@@ -149,17 +115,10 @@
     text-wrap: balance;
   }
 
-  /* Dark dot-grid band for the homepage hero and the cert header. It stays
-     midnight in both themes, so text inside it is always light. */
-  .hero-band {
-    isolation: isolate;
-    background-color: var(--midnight);
-    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-    background-size: 22px 22px;
-    color: #ffffff;
-    --foreground: #ffffff;
-    --muted-foreground: #c7cbe0;
-    --border: rgba(255, 255, 255, 0.14);
+  /* Dot grid behind the home hero (docs/design/final/home.html). */
+  .dot-grid {
+    background-image: radial-gradient(var(--color-midnight-border) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }
 
@@ -179,6 +138,11 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground;
+  }
+  /* Visible keyboard focus everywhere: 2px ring with offset. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }

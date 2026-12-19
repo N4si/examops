@@ -39,3 +39,7 @@ next-env.d.ts
 
 # generated question batches — review before committing anything here
 scripts/generate-questions/output/*.json
+
+# playwright
+/test-results/
+/playwright-report/

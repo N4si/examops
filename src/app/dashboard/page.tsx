@@ -105,7 +105,7 @@ export default async function DashboardPage() {
               title="You haven't taken a practice exam yet."
               action={
                 <Link
-                  href="/certs"
+                  href="/certifications"
                   className="text-sm font-medium text-brand hover:underline"
                 >
                   Browse certifications
@@ -125,7 +125,7 @@ export default async function DashboardPage() {
               title="No certifications attempted yet."
               action={
                 <Link
-                  href="/certs"
+                  href="/certifications"
                   className="text-sm font-medium text-brand hover:underline"
                 >
                   Browse certifications

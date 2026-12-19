@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExamOps question player</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F8FAFC}
+a{color:#4338CA;text-decoration:none}a:hover{color:#312E81}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F172A; background: #F8FAFC; min-height: 100%">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <a href="#" aria-label="ExamOps home" style="display: inline-flex"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4F46E5"/><path d="M6 10l5 6-5 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 18l3.5 3.5 6.5-9" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">CLF-C02 · Mock exam 1 · Practice mode</span>
+          <span style="font-size: 16px; font-weight: 600">Question 12 of 65</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #334155">18:42</span>
+        <button type="button" style="border: 1px solid #CBD5E1; background: #FFFFFF; border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer">Flag</button>
+        <button type="button" style="border: 1px solid #CBD5E1; background: #FFFFFF; border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer">Exit</button>
+      </div>
+    </div>
+    <div style="height: 4px; background: #E2E8F0"><div style="height: 4px; width: 18%; background: {{accent}}"></div></div>
+  </header>
+
+  <main style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+    <section style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-size: 13px; font-weight: 600; color: #4338CA">Cloud Technology and Services</span><a href="#" style="font-size: 13px; color: #64748B">Report an error</a></div>
+      <h1 style="margin: 0; font-size: 22px; line-height: 1.5; font-weight: 600">A company is launching a global marketing site with videos that must load with low latency for users worldwide. Which AWS service best meets this requirement?</h1>
+      <div role="radiogroup" aria-label="Answer options" style="display: flex; flex-direction: column; gap: 12px">
+        <button type="button" style="text-align: left; border: 1px solid #E2E8F0; background: #FFFFFF; border-radius: 12px; padding: 16px 18px; font: inherit; font-size: 16px; display: flex; gap: 14px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid #CBD5E1; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #64748B">1</span>AWS Auto Scaling</button>
+        <button type="button" style="text-align: left; border: 2px solid #DC2626; background: #FEF2F2; border-radius: 12px; padding: 15px 17px; font: inherit; font-size: 16px; display: flex; gap: 14px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 6px; background: #DC2626; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">2</span>Amazon Kinesis Video Streams<span style="margin-left: auto; font-size: 14px; font-weight: 600; color: #B91C1C">Your answer</span></button>
+        <button type="button" style="text-align: left; border: 1px solid #E2E8F0; background: #FFFFFF; border-radius: 12px; padding: 16px 18px; font: inherit; font-size: 16px; display: flex; gap: 14px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 6px; border: 1px solid #CBD5E1; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #64748B">3</span>Elastic Load Balancing</button>
+        <button type="button" style="text-align: left; border: 2px solid #16A34A; background: #F0FDF4; border-radius: 12px; padding: 15px 17px; font: inherit; font-size: 16px; display: flex; gap: 14px; align-items: center"><span style="width: 28px; height: 28px; border-radius: 6px; background: #16A34A; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">4</span>Amazon CloudFront<span style="margin-left: auto; font-size: 14px; font-weight: 600; color: #15803D">Correct answer</span></button>
+      </div>
+      <div style="border-top: 1px solid #E2E8F0; padding-top: 22px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Why CloudFront</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #334155">CloudFront is a content delivery network. It caches video and static files at edge locations near users, so they download from a nearby location instead of the origin. Kinesis Video Streams ingests and processes video streams; it does not deliver pre-recorded video globally.</p>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; font-weight: 500"><a href="#">Source: Amazon CloudFront Developer Guide</a><a href="#">Save to flashcards</a></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+        <button type="button" style="border: 1px solid #CBD5E1; background: #FFFFFF; border-radius: 10px; padding: 12px 20px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Previous</button>
+        <span style="font-size: 13px; color: #64748B">Keys 1 to 4 answer · F flags · arrow keys move</span>
+        <button type="button" style="border: 0; background: {{accent}}; color: #FFFFFF; border-radius: 10px; padding: 12px 24px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Next question</button>
+      </div>
+    </section>
+
+    <aside style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Questions</h2>
+      <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="65">
+          <span style="{{c.style}}">{{c.n}}</span>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #475569">
+        <span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #16A34A; margin-right: 8px"></span>Correct · 9</span>
+        <span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #DC2626; margin-right: 8px"></span>Incorrect · 3</span>
+        <span><span aria-hidden="true" style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1px solid #CBD5E1; margin-right: 8px"></span>Not answered · 53</span>
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4F46E5","options":["#4F46E5","#2563EB","#0F766E"]},"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const wrong = [4, 7, 12];
+    const base = 'height: 26px; border-radius: 6px; font-size: 11px; display: flex; align-items: center; justify-content: center; ';
+    const cells = Array.from({ length: 65 }, (_, i) => {
+      const n = i + 1;
+      let style = base + 'border: 1px solid #E2E8F0; color: #64748B;';
+      if (n <= 12) style = wrong.includes(n) ? base + 'background: #FEE2E2; color: #991B1B; font-weight: 600;' : base + 'background: #DCFCE7; color: #166534; font-weight: 600;';
+      if (n === 12) style += ' outline: 2px solid #0F172A; outline-offset: 1px;';
+      return { n, style };
+    });
+    return { accent: this.props.accent ?? '#4F46E5', cells };
+  }
+}
+</script>
+</body>
+</html>

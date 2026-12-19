@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 
 import { PracticeExam, type PracticeQuestion } from "@/components/practice-exam"
 import { auth } from "@/lib/auth"
+import { getCatalogCert } from "@/lib/catalog"
 import { prisma } from "@/lib/prisma"
 
 export default async function PracticeSetPage({
@@ -34,17 +35,19 @@ export default async function PracticeSetPage({
     multiSelect: q.correctAnswers.length > 1,
   }))
 
+  const catalogCert = getCatalogCert(set.cert.slug)
+
   return (
-    <main className="mx-auto max-w-4xl p-6 md:p-8">
-      <PracticeExam
-        questions={questions}
-        setId={set.id}
-        certName={`${set.cert.name} — ${set.name}`}
-        brandColor={set.cert.brandColor}
-        passingScore={set.cert.passingScore}
-        examDurationMinutes={set.cert.examDurationMinutes}
-        isSignedIn={Boolean(session?.user)}
-      />
-    </main>
+    <PracticeExam
+      questions={questions}
+      setId={set.id}
+      certName={catalogCert?.name ?? set.cert.name}
+      examCode={catalogCert?.code ?? set.cert.name}
+      setName={set.name}
+      exitHref={`/certs/${set.cert.slug}`}
+      passingScore={set.cert.passingScore}
+      examDurationMinutes={set.cert.examDurationMinutes}
+      isSignedIn={Boolean(session?.user)}
+    />
   )
 }
