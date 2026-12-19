@@ -50,7 +50,10 @@ export default async function CertDetailPage({ params }: { params: { slug: strin
   if (!cert) notFound()
 
   // Practice sets and notes exist only for certifications that have content.
-  const dbCert = await prisma.certification.findUnique({
+  // If the database is unreachable the page still renders from the catalog,
+  // without practice sets (logged).
+  const dbCert = await prisma.certification
+    .findUnique({
     where: { slug: cert.slug },
     include: {
       practiceSets: {
@@ -59,7 +62,11 @@ export default async function CertDetailPage({ params }: { params: { slug: strin
       },
       studyNotes: { orderBy: { title: "asc" }, select: { id: true, title: true, domain: true } },
     },
-  })
+    })
+    .catch((error: unknown) => {
+      console.error(`cert page ${cert.slug}: database unavailable`, error)
+      return null
+    })
   const sets = (dbCert?.practiceSets ?? []).filter((s) => s._count.questions > 0)
   const notes = dbCert?.studyNotes ?? []
   const available = cert.status === "available" && sets.length > 0

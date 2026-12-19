@@ -2,9 +2,8 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 
 import { CatalogBrowser } from "@/components/catalog/catalog-browser"
-import type { CertCardStats } from "@/components/ui-x/cert-card"
 import { CATALOG } from "@/lib/catalog"
-import { prisma } from "@/lib/prisma"
+import { loadCertStats } from "@/lib/cert-stats"
 
 export const metadata: Metadata = {
   title: "Certifications",
@@ -17,12 +16,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic"
 
 export default async function CertificationsPage() {
-  const rows = await prisma.certification.findMany({
-    select: { slug: true, _count: { select: { questions: true, practiceSets: true } } },
-  })
-  const stats: Record<string, CertCardStats> = Object.fromEntries(
-    rows.map((r) => [r.slug, { questions: r._count.questions, practiceSets: r._count.practiceSets }])
-  )
+  const stats = await loadCertStats()
 
   return (
     <Suspense>

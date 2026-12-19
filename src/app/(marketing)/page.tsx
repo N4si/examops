@@ -3,10 +3,10 @@ import Link from "next/link"
 
 import { VendorLogo } from "@/components/ui-x/brand-images"
 import { ButtonX } from "@/components/ui-x/button"
-import { CertCard, type CertCardStats } from "@/components/ui-x/cert-card"
+import { CertCard } from "@/components/ui-x/cert-card"
 import { Badge } from "@/components/ui-x/status-pill"
 import { VENDOR_ORDER, getCatalogCert } from "@/lib/catalog"
-import { prisma } from "@/lib/prisma"
+import { loadCertStats } from "@/lib/cert-stats"
 
 export const metadata: Metadata = {
   title: { absolute: "ExamOps: know you're ready before exam day" },
@@ -42,17 +42,8 @@ const TRUST = [
   { title: "Spot an error? Report it", body: "Each question has a report button, and fixes go into the changelog." },
 ]
 
-async function loadStats(): Promise<Record<string, CertCardStats>> {
-  const rows = await prisma.certification.findMany({
-    select: { slug: true, _count: { select: { questions: true, practiceSets: true } } },
-  })
-  return Object.fromEntries(
-    rows.map((r) => [r.slug, { questions: r._count.questions, practiceSets: r._count.practiceSets }])
-  )
-}
-
 export default async function HomePage() {
-  const stats = await loadStats()
+  const stats = await loadCertStats()
   const featured = FEATURED.map((slug) => getCatalogCert(slug)).filter((c) => c !== undefined)
 
   return (
