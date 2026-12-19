@@ -45,3 +45,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # Same command Vercel runs. VERCEL_ENV is unset (as on a preview it is
+      # not "production"), so this proves the build needs no DATABASE_URL and
+      # skips migrations.
+      - name: Preview build without DATABASE_URL
+        run: env -u DATABASE_URL VERCEL_ENV=preview bash scripts/vercel-build.sh
