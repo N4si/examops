@@ -18,6 +18,17 @@ import {
 } from "@/lib/exam-grading"
 import { recordAttempt } from "@/lib/exam-persistence"
 import { prisma } from "@/lib/prisma"
+import { createInMemoryRateLimiter } from "@/lib/rate-limit"
+import {
+  EXAM_ACTION_RATE_LIMIT,
+  gateSignedIn,
+  SIGN_IN_TO_CHECK_ERROR,
+  SIGN_IN_TO_SUBMIT_ERROR,
+} from "@/lib/signed-in-gate"
+
+// Per-user limit shared by answer checks and exam submits. In-memory, so it is
+// per server instance.
+const examActionLimiter = createInMemoryRateLimiter(EXAM_ACTION_RATE_LIMIT)
 
 function toGradableQuestion(q: Question): GradableQuestion {
   return {
@@ -38,6 +49,10 @@ export type PracticeAnswerResult =
 export async function checkPracticeAnswer(
   input: PracticeAnswerInput
 ): Promise<PracticeAnswerResult> {
+  const session = await auth()
+  const gate = gateSignedIn(session?.user?.id, examActionLimiter, SIGN_IN_TO_CHECK_ERROR)
+  if (!gate.ok) return gate
+
   const parsed = practiceAnswerSchema.safeParse(input)
   if (!parsed.success) return { ok: false, error: "Invalid answer" }
 
@@ -66,6 +81,10 @@ export type ExamSubmissionResult =
 export async function submitExamAttempt(
   input: ExamSubmissionInput
 ): Promise<ExamSubmissionResult> {
+  const session = await auth()
+  const gate = gateSignedIn(session?.user?.id, examActionLimiter, SIGN_IN_TO_SUBMIT_ERROR)
+  if (!gate.ok) return gate
+
   const parsed = examSubmissionSchema.safeParse(input)
   if (!parsed.success) return { ok: false, error: "Invalid submission" }
 
@@ -79,23 +98,20 @@ export async function submitExamAttempt(
   const graded = gradeSubmission(set.questions.map(toGradableQuestion), parsed.data.answers)
 
   let saved = false
-  const session = await auth()
-  if (session?.user) {
-    try {
-      await recordAttempt(session.user.id, set.certId, {
-        startedAt: sanitizeStartedAt(parsed.data.startedAt, new Date()),
-        score: graded.score,
-        domainBreakdown: graded.domainBreakdown,
-        questionsAnswered: graded.totalCount,
-      })
-      saved = true
-    } catch (error) {
-      console.error("submitExamAttempt: recordAttempt failed", {
-        userId: session.user.id,
-        setId: set.id,
-        error,
-      })
-    }
+  try {
+    await recordAttempt(gate.userId, set.certId, {
+      startedAt: sanitizeStartedAt(parsed.data.startedAt, new Date()),
+      score: graded.score,
+      domainBreakdown: graded.domainBreakdown,
+      questionsAnswered: graded.totalCount,
+    })
+    saved = true
+  } catch (error) {
+    console.error("submitExamAttempt: recordAttempt failed", {
+      userId: gate.userId,
+      setId: set.id,
+      error,
+    })
   }
 
   return {

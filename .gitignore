@@ -25,9 +25,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
+# env files: real values stay local; only the empty template is committed
 .env
-.env*.local
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -35,7 +36,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.env*
 
 # generated question batches — review before committing anything here
 scripts/generate-questions/output/*.json
