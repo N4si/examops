@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma"
+import { utcTodayAndYesterday } from "@/lib/utc-day"
 
 export type ExamResults = {
   startedAt: Date
@@ -7,16 +8,9 @@ export type ExamResults = {
   questionsAnswered: number
 }
 
-function startOfDay(date: Date) {
-  const d = new Date(date)
-  d.setHours(0, 0, 0, 0)
-  return d
-}
-
 export async function recordAttempt(userId: string, certId: string, results: ExamResults) {
   const completedAt = new Date()
-  const today = startOfDay(completedAt)
-  const yesterday = startOfDay(new Date(today.getTime() - 24 * 60 * 60 * 1000))
+  const { today, yesterday } = utcTodayAndYesterday(completedAt)
 
   await prisma.$transaction(
     async (tx) => {
