@@ -28,7 +28,9 @@ test.describe("home page", () => {
       await expect(vendors.getByRole("img", { name: alt })).toBeVisible()
     }
 
-    await expect(page.getByRole("contentinfo").getByText("Not affiliated with AWS, CNCF or Microsoft.")).toBeVisible()
+    await expect(page.getByRole("contentinfo").getByText(
+        "ExamOps is not affiliated with or endorsed by any certification vendor. All trademarks belong to their owners."
+      )).toBeVisible()
   })
 
   test("Browse certifications goes to the catalog", async ({ page }) => {

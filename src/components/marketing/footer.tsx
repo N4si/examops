@@ -39,7 +39,10 @@ export function MarketingFooter({ tone = "dark" }: { tone?: "light" | "dark" }) 
             </Link>
           ))}
         </nav>
-        <p>Not affiliated with AWS, CNCF or Microsoft.</p>
+        <p className="max-w-md">
+          ExamOps is not affiliated with or endorsed by any certification vendor. All trademarks belong to their
+          owners.
+        </p>
       </div>
     </footer>
   )
