@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExamOps certifications catalog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F8FAFC}
+a{color:#4338CA;text-decoration:none}a:hover{color:#312E81}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F172A; background: #F8FAFC; min-height: 100%">
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0">
+    <nav style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <a href="#" style="display: flex; align-items: center; gap: 10px; color: #0F172A; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.02em"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4F46E5"/><path d="M6 10l5 6-5 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 18l3.5 3.5 6.5-9" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ExamOps</a>
+      <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 15px">
+        <a href="#" style="color: #0F172A; font-weight: 600">Certifications</a>
+        <a href="#" style="color: #334155">How it works</a>
+        <a href="#" style="color: #334155">Pricing</a>
+        <a href="#" style="color: #334155">Sign in</a>
+        <a href="#" style="background: #4F46E5; color: #FFFFFF; padding: 9px 16px; border-radius: 8px; font-weight: 600">Start free</a>
+      </div>
+    </nav>
+  </header>
+
+  <section style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 36px 24px 28px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; letter-spacing: -0.02em">Find your certification</h1><p style="margin: 0; font-size: 16px; color: #475569">Pick a vendor or search by exam name or code. Every certification starts with free sample questions.</p></div>
+      <label style="display: flex; align-items: center; gap: 10px; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0 16px; background: #FFFFFF; max-width: 640px">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#64748B" stroke-width="2"/><path d="M20 20l-4-4" stroke="#64748B" stroke-width="2" stroke-linecap="round"/></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search certifications</span>
+        <input type="search" placeholder="Search, for example CLF-C02 or Kubernetes" style="flex: 1; border: 0; outline: none; font: inherit; font-size: 16px; padding: 14px 0; background: transparent; color: #0F172A">
+      </label>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap" aria-label="Filter by vendor">
+          <button type="button" style="background: #0F172A; color: #FFFFFF; border: 1px solid #0F172A; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer">All</button>
+          <button type="button" style="background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><span data-picture-slot="contain" style="width: 22px; height: 22px; border-radius: 4px; background: #F1F5F9; color: #64748B; font-size: 7px; display: inline-flex; align-items: center; justify-content: center">logo</span>AWS</button>
+          <button type="button" style="background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><span data-picture-slot="contain" style="width: 22px; height: 22px; border-radius: 4px; background: #F1F5F9; color: #64748B; font-size: 7px; display: inline-flex; align-items: center; justify-content: center">logo</span>Microsoft Azure</button>
+          <button type="button" style="background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><span data-picture-slot="contain" style="width: 22px; height: 22px; border-radius: 4px; background: #F1F5F9; color: #64748B; font-size: 7px; display: inline-flex; align-items: center; justify-content: center">logo</span>Google Cloud</button>
+          <button type="button" style="background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><span data-picture-slot="contain" style="width: 22px; height: 22px; border-radius: 4px; background: #F1F5F9; color: #64748B; font-size: 7px; display: inline-flex; align-items: center; justify-content: center">logo</span>CNCF and Kubernetes</button>
+          <button type="button" style="background: #FFFFFF; color: #0F172A; border: 1px solid #E2E8F0; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><span data-picture-slot="contain" style="width: 22px; height: 22px; border-radius: 4px; background: #F1F5F9; color: #64748B; font-size: 7px; display: inline-flex; align-items: center; justify-content: center">logo</span>HashiCorp</button>
+      </div>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 14px; color: #475569">
+        <span style="font-weight: 600; color: #0F172A">Level</span>
+        <label style="display: inline-flex; align-items: center; gap: 6px"><input type="checkbox" checked>Foundational</label>
+        <label style="display: inline-flex; align-items: center; gap: 6px"><input type="checkbox" checked>Associate</label>
+        <label style="display: inline-flex; align-items: center; gap: 6px"><input type="checkbox" checked>Professional</label>
+        <label style="display: inline-flex; align-items: center; gap: 6px; margin-left: auto"><input type="checkbox">Available now only</label>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-size: 14px; color: #475569">8 certifications · 1 available now</span><span style="font-size: 14px; color: #475569">Sort: <strong style="color: #0F172A">Available first</strong></span></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px">
+      <article style="background: #FFFFFF; border: 2px solid #4F46E5; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center">CLF-C02 badge</div>
+          <span style="font-size: 12px; font-weight: 600; color: #166534; background: #DCFCE7; border-radius: 999px; padding: 4px 10px">Available</span>
+        </div>
+        <div data-picture-slot="contain" style="width: 88px; height: 24px; border-radius: 4px; background: #F1F5F9; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center">AWS logo</div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">AWS Certified Cloud Practitioner</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">CLF-C02 · Foundational</span></div>
+        <span style="font-size: 14px; color: #475569">390 questions · 6 mock exams · notes</span>
+        <a href="#" style="margin-top: auto; text-align: center; background: #4F46E5; color: #FFFFFF; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px">Start free sample</a>
+      </article>
+      <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center">KCNA badge</div>
+          <span style="font-size: 12px; font-weight: 600; color: #92400E; background: #FEF3C7; border-radius: 999px; padding: 4px 10px">Coming next</span>
+        </div>
+        <div data-picture-slot="contain" style="width: 88px; height: 24px; border-radius: 4px; background: #F1F5F9; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center">CNCF logo</div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">Kubernetes and Cloud Native Associate</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">KCNA · Associate</span></div>
+        <span style="font-size: 14px; color: #475569">In preparation</span>
+        <a href="#" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0F172A; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px">Notify me</a>
+      </article>
+      <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center">AIF-C01 badge</div>
+          <span style="font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 4px 10px">Planned</span>
+        </div>
+        <div data-picture-slot="contain" style="width: 88px; height: 24px; border-radius: 4px; background: #F1F5F9; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center">AWS logo</div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">AWS Certified AI Practitioner</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">AIF-C01 · Foundational</span></div>
+        <span style="font-size: 14px; color: #475569">Planned</span>
+        <a href="#" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0F172A; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px">Notify me</a>
+      </article>
+      <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center">SAA-C03 badge</div>
+          <span style="font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 4px 10px">Planned</span>
+        </div>
+        <div data-picture-slot="contain" style="width: 88px; height: 24px; border-radius: 4px; background: #F1F5F9; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center">AWS logo</div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">AWS Certified Solutions Architect Associate</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">SAA-C03 · Associate</span></div>
+        <span style="font-size: 14px; color: #475569">Planned</span>
+        <a href="#" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0F172A; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px">Notify me</a>
+      </article>
+      <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center">AZ-900 badge</div>
+          <span style="font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 4px 10px">Planned</span>
+        </div>
+        <div data-picture-slot="contain" style="width: 88px; height: 24px; border-radius: 4px; background: #F1F5F9; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center">Microsoft logo</div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">Microsoft Azure Fundamentals</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">AZ-900 · Foundational</span></div>
+        <span style="font-size: 14px; color: #475569">Planned</span>
+        <a href="#" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0F172A; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px">Notify me</a>
+      </article>
+      <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center">ACE badge</div>
+          <span style="font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 4px 10px">Planned</span>
+        </div>
+        <div data-picture-slot="contain" style="width: 88px; height: 24px; border-radius: 4px; background: #F1F5F9; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center">Google Cloud logo</div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">Google Cloud Associate Cloud Engineer</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">ACE · Associate</span></div>
+        <span style="font-size: 14px; color: #475569">Planned</span>
+        <a href="#" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0F172A; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px">Notify me</a>
+      </article>
+      <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center">Terraform badge</div>
+          <span style="font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 4px 10px">Planned</span>
+        </div>
+        <div data-picture-slot="contain" style="width: 88px; height: 24px; border-radius: 4px; background: #F1F5F9; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center">HashiCorp logo</div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">HashiCorp Terraform Associate</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">Terraform Associate · Associate</span></div>
+        <span style="font-size: 14px; color: #475569">Planned</span>
+        <a href="#" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0F172A; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px">Notify me</a>
+      </article>
+      <article style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <div data-picture-slot="contain" style="width: 72px; height: 72px; border-radius: 12px; background: #EEF2FF; color: #4338CA; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center">KCSA badge</div>
+          <span style="font-size: 12px; font-weight: 600; color: #475569; background: #F1F5F9; border-radius: 999px; padding: 4px 10px">Planned</span>
+        </div>
+        <div data-picture-slot="contain" style="width: 88px; height: 24px; border-radius: 4px; background: #F1F5F9; color: #475569; font-size: 10px; display: flex; align-items: center; justify-content: center">CNCF logo</div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35">Kubernetes and Cloud Native Security Associate</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B">KCSA · Associate</span></div>
+        <span style="font-size: 14px; color: #475569">Planned</span>
+        <a href="#" style="margin-top: auto; text-align: center; border: 1px solid #CBD5E1; color: #0F172A; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px">Notify me</a>
+      </article>
+    </div>
+    <div style="background: #FFFFFF; border: 1px dashed #CBD5E1; border-radius: 16px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap"><span style="font-size: 15px"><strong>Don't see your exam?</strong> Tell us which certification to build next.</span><a href="#" style="font-weight: 600; font-size: 15px">Request a certification</a></div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
