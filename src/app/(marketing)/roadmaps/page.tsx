@@ -14,6 +14,10 @@ export const metadata: Metadata = {
     "Role-based and certification-by-certification learning paths for cloud, DevOps, and AI certifications.",
 }
 
+// Reads the database, so render per request rather than at build time (the
+// build must not need a database connection).
+export const dynamic = "force-dynamic"
+
 export default async function RoadmapsHubPage() {
   const certs = await prisma.certification.findMany({
     select: {
