@@ -1,18 +1,13 @@
-"use client"
-
-import { useState } from "react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
-type Period = "monthly" | "annual"
-
 type Tier = {
   name: string
-  price: Record<Period, string>
-  cadence: Record<Period, string>
+  price: string
+  cadence: string
   cta: string
   href: string
   highlighted?: boolean
@@ -22,16 +17,16 @@ type Tier = {
 const TIERS: Tier[] = [
   {
     name: "Free",
-    price: { monthly: "$0", annual: "$0" },
-    cadence: { monthly: "/mo", annual: "/mo" },
+    price: "$0",
+    cadence: "/mo",
     cta: "Start practicing",
     href: "/certs",
     features: ["All practice sets", "Quick notes", "Explanations for every answer"],
   },
   {
     name: "Pro",
-    price: { monthly: "$19", annual: "$190" },
-    cadence: { monthly: "/mo", annual: "/yr" },
+    price: "$19",
+    cadence: "/mo",
     cta: "Get notified",
     href: "/contact",
     highlighted: true,
@@ -39,8 +34,8 @@ const TIERS: Tier[] = [
   },
   {
     name: "Team",
-    price: { monthly: "Custom", annual: "Custom" },
-    cadence: { monthly: "", annual: "" },
+    price: "Custom",
+    cadence: "",
     cta: "Contact sales",
     href: "/contact",
     features: ["Not yet available", "Contact us for early access"],
@@ -48,32 +43,8 @@ const TIERS: Tier[] = [
 ]
 
 export function PricingTiers() {
-  const [period, setPeriod] = useState<Period>("monthly")
-
   return (
     <div className="flex flex-col items-center gap-10">
-      <div className="inline-flex items-center rounded-full border border-border bg-muted/50 p-1">
-        {(["monthly", "annual"] as Period[]).map((p) => (
-          <button
-            key={p}
-            type="button"
-            onClick={() => setPeriod(p)}
-            aria-pressed={period === p}
-            className={cn(
-              "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-              period === p
-                ? "bg-background text-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {p === "monthly" ? "Monthly" : "Annual"}
-            {p === "annual" && (
-              <span className="ml-1.5 text-xs text-brand">2 months free</span>
-            )}
-          </button>
-        ))}
-      </div>
-
       <div className="grid w-full gap-6 md:grid-cols-3">
         {TIERS.map((tier) => (
           <Card
@@ -88,11 +59,11 @@ export function PricingTiers() {
                 <p className="text-sm font-medium text-muted-foreground">{tier.name}</p>
                 <p className="flex items-baseline gap-1 pt-2">
                   <span className="text-3xl font-semibold tracking-tight text-foreground">
-                    {tier.price[period]}
+                    {tier.price}
                   </span>
-                  {tier.cadence[period] && (
+                  {tier.cadence && (
                     <span className="text-sm text-muted-foreground">
-                      {tier.cadence[period]}
+                      {tier.cadence}
                     </span>
                   )}
                 </p>

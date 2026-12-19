@@ -75,38 +75,30 @@ export default async function CertDetailPage({
       />
 
       {/* Header */}
-      <section className="relative overflow-hidden px-6 py-24 md:py-32">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={
-            {
-              background: `radial-gradient(ellipse 60% 50% at 50% 0%, color-mix(in oklch, ${cert.brandColor} 18%, transparent), transparent 70%)`,
-            } as CSSProperties
-          }
-        />
+      <section
+        className="hero-band border-t-[3px] px-6 py-10"
+        style={{ borderTopColor: cert.brandColor } as CSSProperties}
+      >
         <div className="mx-auto max-w-6xl">
-        <div className="flex items-center gap-3">
-          <VendorLogo slug={cert.logoSlug} size={32} />
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {cert.vendor}
-          </p>
+        <div className="flex items-center gap-4">
+          {/* Vendor logos always sit on a white tile, so they read on the dark band. */}
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white">
+            <VendorLogo slug={cert.logoSlug} size={36} />
+          </div>
+          <div className="flex flex-col gap-1">
+            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              {cert.vendor}
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight">{cert.name}</h1>
+          </div>
         </div>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
-          {cert.name}
-        </h1>
-        <div
-          aria-hidden="true"
-          className="mt-3 h-1 w-16 rounded-full"
-          style={{ backgroundColor: cert.brandColor }}
-        />
         {cert.description && (
-          <p className="mt-3 max-w-2xl text-muted-foreground">{cert.description}</p>
+          <p className="mt-4 max-w-2xl text-muted-foreground">{cert.description}</p>
         )}
         {cert.practiceSets.some((s) => s._count.questions > 0) && (
           <Link
             href={`/certs/${cert.slug}/roadmap`}
-            className="mt-4 inline-block text-sm font-medium text-brand hover:underline"
+            className="mt-4 inline-block text-sm font-medium text-[#a5b4fc] hover:underline"
           >
             View learning roadmap →
           </Link>
@@ -115,10 +107,8 @@ export default async function CertDetailPage({
       </section>
 
       {/* Practice exams */}
-      <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-          Practice exams
-        </h2>
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <h2 className="text-xl font-semibold tracking-tight">Practice exams</h2>
         {cert.practiceSets.length === 0 ? (
           <div className="mt-6">
             <EmptyState
@@ -164,8 +154,8 @@ export default async function CertDetailPage({
       </section>
 
       {/* Exam notes */}
-      <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Exam notes</h2>
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <h2 className="text-xl font-semibold tracking-tight">Exam notes</h2>
         {cert.studyNotes.length === 0 ? (
           <div className="mt-6">
             <EmptyState
@@ -203,8 +193,8 @@ export default async function CertDetailPage({
       </section>
 
       {/* Resources */}
-      <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Resources</h2>
+      <section className="mx-auto max-w-6xl px-6 py-10">
+        <h2 className="text-xl font-semibold tracking-tight">Resources</h2>
         {cert.resources.length === 0 ? (
           <div className="mt-6">
             <EmptyState

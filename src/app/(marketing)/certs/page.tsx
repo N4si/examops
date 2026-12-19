@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import type { CSSProperties } from "react"
 import { SearchX } from "lucide-react"
+import type { Prisma } from "@prisma/client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { CertFilterChips } from "@/components/marketing/cert-filter-chips"
@@ -24,24 +25,49 @@ export const dynamic = "force-dynamic"
 export default async function CertsIndexPage({
   searchParams,
 }: {
-  searchParams: { vendor?: string }
+  searchParams: { vendor?: string; q?: string }
 }) {
   const vendor = searchParams.vendor
+  // The header search form submits ?q=; match name, vendor or slug.
+  const q = typeof searchParams.q === "string" ? searchParams.q.trim() : ""
+  const where: Prisma.CertificationWhereInput = {}
+  if (vendor && vendor !== "All") where.vendor = vendor
+  if (q) {
+    where.OR = [
+      { name: { contains: q, mode: "insensitive" } },
+      { vendor: { contains: q, mode: "insensitive" } },
+      { slug: { contains: q, mode: "insensitive" } },
+    ]
+  }
   const certs = await prisma.certification.findMany({
-    where: vendor && vendor !== "All" ? { vendor } : undefined,
+    where,
     include: { _count: { select: { practiceSets: true, questions: true } } },
     orderBy: { name: "asc" },
   })
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-        Certifications
-      </h1>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+          Certifications
+        </h1>
+        <Link href="/roadmaps" className="text-sm font-medium text-brand hover:underline">
+          Browse by role →
+        </Link>
+      </div>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Every certification we cover practice exams, notes, and resources for — pick one
         to get started.
       </p>
+      {q && (
+        <p className="mt-4 text-sm text-muted-foreground">
+          Results for <span className="font-medium text-foreground">&ldquo;{q}&rdquo;</span>{" "}
+          ·{" "}
+          <Link href="/certs" className="font-medium text-brand hover:underline">
+            Clear search
+          </Link>
+        </p>
+      )}
 
       <div className="mt-8">
         <CertFilterChips />
@@ -51,10 +77,14 @@ export default async function CertsIndexPage({
         <div className="mt-8">
           <EmptyState
             icon={SearchX}
-            title="No certifications match this filter. Try a different vendor."
+            title={
+              q
+                ? `No certifications match “${q}”.`
+                : "No certifications match this filter. Try a different vendor."
+            }
             action={
               <Link href="/certs" className="text-sm font-medium text-brand hover:underline">
-                Clear filter
+                {q ? "Clear search" : "Clear filter"}
               </Link>
             }
           />

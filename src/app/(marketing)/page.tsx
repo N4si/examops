@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card"
 import { CertFilterChips } from "@/components/marketing/cert-filter-chips"
 import { EmptyState } from "@/components/empty-state"
 import { PricingTiers } from "@/components/marketing/pricing-tiers"
-import { ParticleBackground } from "@/components/particle-background"
+import { HeroParticles } from "@/components/marketing/hero-particles"
 import { SampleQuestionPreview } from "@/components/marketing/sample-question-preview"
 import { VendorBadge } from "@/components/vendor-badge"
 import { cn } from "@/lib/utils"
@@ -151,18 +151,10 @@ export default async function HomePage({
   return (
     <>
       {/* Compact hero */}
-      <section className="relative overflow-hidden px-6 py-16 md:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(ellipse 60% 50% at 50% 0%, oklch(0.585 0.233 277.117 / 0.18), transparent 70%)",
-          }}
-        />
-        <ParticleBackground />
+      <section className="hero-band relative overflow-hidden px-6 py-16 md:py-20">
+        <HeroParticles />
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center">
-          <h1 className="max-w-2xl text-4xl font-medium tracking-tight md:text-5xl">
+          <h1 className="max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
             Cloud, DevOps, and AI certification prep.
           </h1>
           <p className="max-w-xl text-base text-muted-foreground">
@@ -170,7 +162,11 @@ export default async function HomePage({
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Button render={<Link href="/certs" />}>Browse certifications</Button>
-            <Button variant="ghost" render={<Link href="#how-it-works" />}>
+            <Button
+              variant="ghost"
+              className="text-white hover:bg-white/10 hover:text-white"
+              render={<Link href="#how-it-works" />}
+            >
               See how it works
             </Button>
           </div>
@@ -182,9 +178,9 @@ export default async function HomePage({
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="flex items-center gap-1.5 rounded-full border border-foreground/10 bg-foreground/5 px-4 py-1.5"
+                className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-1.5"
               >
-                <span className="font-semibold text-foreground">{stat.value}</span>
+                <span className="font-mono font-medium text-foreground">{stat.value}</span>
                 <span className="text-sm text-muted-foreground">{stat.label}</span>
               </div>
             ))}
