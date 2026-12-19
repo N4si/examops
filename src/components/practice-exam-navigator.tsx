@@ -1,122 +1,108 @@
 "use client"
 
-import { useState } from "react"
-
-import { Button } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
+import { ButtonX } from "@/components/ui-x/button"
 import { cn } from "@/lib/utils"
 
 export type NavigatorQuestionStatus = {
   answered: boolean
   flagged: boolean
+  /** Practice mode only, once the answer has been checked. */
+  result?: "correct" | "incorrect"
 }
 
-function QuestionGrid({
-  statuses,
-  currentIndex,
-  onJump,
-}: {
-  statuses: NavigatorQuestionStatus[]
-  currentIndex: number
-  onJump: (index: number) => void
-}) {
-  return (
-    <div className="grid grid-cols-5 gap-2">
-      {statuses.map((status, i) => (
-        <button
-          key={i}
-          type="button"
-          onClick={() => onJump(i)}
-          aria-label={`Go to question ${i + 1}`}
-          aria-current={i === currentIndex}
-          className={cn(
-            "flex size-9 items-center justify-center rounded-md border text-sm transition-colors focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
-            !status.answered && !status.flagged && "border-border text-muted-foreground",
-            status.answered && !status.flagged && "border-brand bg-brand/20 text-foreground",
-            status.flagged && !status.answered && "border-yellow-500 bg-yellow-500/10",
-            status.flagged && status.answered && "border-yellow-500 bg-brand/20 text-foreground",
-            i === currentIndex && "ring-2 ring-brand"
-          )}
-        >
-          {i + 1}
-        </button>
-      ))}
-    </div>
-  )
+function cellLabel(i: number, s: NavigatorQuestionStatus) {
+  const parts = [`Question ${i + 1}`]
+  if (s.result === "correct") parts.push("correct")
+  else if (s.result === "incorrect") parts.push("incorrect")
+  else parts.push(s.answered ? "answered" : "not answered")
+  if (s.flagged) parts.push("flagged")
+  return parts.join(", ")
 }
 
+// Question grid (docs/design/final/practice.html): 8 columns, green/red once
+// checked in practice mode, Signal tint once answered in exam mode, amber ring
+// when flagged, ink outline on the current question.
 export function PracticeExamNavigator({
   statuses,
   currentIndex,
   onJump,
   onFinish,
+  finishLabel = "Finish exam",
 }: {
   statuses: NavigatorQuestionStatus[]
   currentIndex: number
   onJump: (index: number) => void
   onFinish: () => void
+  finishLabel?: string
 }) {
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const correct = statuses.filter((s) => s.result === "correct").length
+  const incorrect = statuses.filter((s) => s.result === "incorrect").length
+  const answeredUnchecked = statuses.filter((s) => s.answered && !s.result).length
+  const notAnswered = statuses.filter((s) => !s.answered && !s.result).length
+  const flagged = statuses.filter((s) => s.flagged).length
 
   return (
-    <>
-      {/* Desktop */}
-      <aside className="hidden lg:flex lg:flex-col lg:gap-4">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="mb-3 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Questions
-          </p>
-          <QuestionGrid statuses={statuses} currentIndex={currentIndex} onJump={onJump} />
-        </div>
-        <Button onClick={onFinish} className="w-full">
-          Finish exam
-        </Button>
-      </aside>
-
-      {/* Mobile */}
-      <div className="lg:hidden">
-        <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-          <SheetTrigger
-            render={
-              <Button variant="outline" className="w-full">
-                {`${currentIndex + 1}/${statuses.length}`} — View all questions
-              </Button>
-            }
-          />
-          <SheetContent side="top" className="h-auto max-h-[80vh]">
-            <SheetHeader>
-              <SheetTitle>Questions</SheetTitle>
-            </SheetHeader>
-            <div className="overflow-y-auto px-4 pb-2">
-              <QuestionGrid
-                statuses={statuses}
-                currentIndex={currentIndex}
-                onJump={(i) => {
-                  onJump(i)
-                  setMobileOpen(false)
-                }}
-              />
-            </div>
-            <div className="p-4">
-              <Button
-                onClick={() => {
-                  setMobileOpen(false)
-                  onFinish()
-                }}
-                className="w-full"
-              >
-                Finish exam
-              </Button>
-            </div>
-          </SheetContent>
-        </Sheet>
-      </div>
-    </>
+    <aside
+      aria-label="Question navigator"
+      className="flex min-w-0 flex-[1_1_260px] flex-col gap-4 rounded-2xl border border-border bg-white p-6"
+    >
+      <h2 className="text-[15px] font-semibold">Questions</h2>
+      <ol className="grid grid-cols-8 gap-1.5">
+        {statuses.map((s, i) => (
+          <li key={i}>
+            <button
+              type="button"
+              onClick={() => onJump(i)}
+              aria-label={cellLabel(i, s)}
+              aria-current={i === currentIndex ? "step" : undefined}
+              className={cn(
+                "flex h-[26px] w-full items-center justify-center rounded-md text-[11px] tabular-nums",
+                s.result === "correct" && "bg-[#DCFCE7] font-semibold text-[#166534]",
+                s.result === "incorrect" && "bg-[#FEE2E2] font-semibold text-[#991B1B]",
+                !s.result && s.answered && "bg-signal-soft font-semibold text-signal-link",
+                !s.result && !s.answered && "border border-border text-[#64748B]",
+                s.flagged && "ring-2 ring-flag ring-inset",
+                i === currentIndex && "outline-2 outline-offset-1 outline-ink"
+              )}
+            >
+              {i + 1}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <ul className="flex flex-col gap-2 text-[13px] text-[#475569]">
+        {(correct > 0 || incorrect > 0) && (
+          <>
+            <li className="flex items-center gap-2">
+              <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-correct" />
+              Correct · {correct}
+            </li>
+            <li className="flex items-center gap-2">
+              <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-incorrect" />
+              Incorrect · {incorrect}
+            </li>
+          </>
+        )}
+        {answeredUnchecked > 0 && (
+          <li className="flex items-center gap-2">
+            <span aria-hidden="true" className="size-2.5 rounded-[3px] bg-signal-soft ring-1 ring-signal/40" />
+            Answered · {answeredUnchecked}
+          </li>
+        )}
+        <li className="flex items-center gap-2">
+          <span aria-hidden="true" className="size-2.5 rounded-[3px] border border-input" />
+          Not answered · {notAnswered}
+        </li>
+        {flagged > 0 && (
+          <li className="flex items-center gap-2">
+            <span aria-hidden="true" className="size-2.5 rounded-[3px] ring-2 ring-flag ring-inset" />
+            Flagged · {flagged}
+          </li>
+        )}
+      </ul>
+      <ButtonX variant="secondary" onClick={onFinish} className="w-full">
+        {finishLabel}
+      </ButtonX>
+    </aside>
   )
 }
