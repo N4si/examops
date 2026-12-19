@@ -21,6 +21,12 @@ export type Vendor = {
   logo: string | null
   /** Official logo for dark backgrounds, if the vendor provides one. */
   logoOnDark: string | null
+  /**
+   * Display scale for files with built-in clear space (Microsoft) or a
+   * two-line lockup (HashiCorp), so the visible marks look the same size.
+   * The file itself is never modified.
+   */
+  displayScale?: number
 }
 
 /** weight is the label from the exam guide: "24%", "25–30%" or "Not published". */
@@ -37,6 +43,8 @@ export type CatalogCert = {
   vendorLogo: string | null
   /** Official certification badge, or null (a text badge is shown instead). */
   badgeImage: string | null
+  /** Display zoom for badge files with wide built-in padding; the file is unchanged. */
+  badgeScale?: number
   /** As published in the exam guide; "Not published" when the vendor doesn't say. */
   facts: {
     questions: string
@@ -58,6 +66,7 @@ export const VENDORS: Record<VendorId, Vendor> = {
     name: "Microsoft Azure",
     logo: "/brand/vendors/microsoft.png",
     logoOnDark: "/brand/vendors/microsoft-dark.png",
+    displayScale: 2,
   },
   "google-cloud": {
     id: "google-cloud",
@@ -76,6 +85,7 @@ export const VENDORS: Record<VendorId, Vendor> = {
     name: "HashiCorp",
     logo: "/brand/vendors/hashicorp.svg",
     logoOnDark: "/brand/vendors/hashicorp-dark.svg",
+    displayScale: 1.6,
   },
 }
 
@@ -97,6 +107,7 @@ const CERTS: CertInput[] = [
     level: "Foundational",
     status: "available",
     badgeImage: "/brand/badges/clf-c02.png",
+    badgeScale: 1.5,
     facts: { questions: "65", duration: "90 minutes", passingScore: "700 of 1,000", fee: "$100" },
     examGuideUrl:
       "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
@@ -132,6 +143,7 @@ const CERTS: CertInput[] = [
     level: "Foundational",
     status: "planned",
     badgeImage: "/brand/badges/aif-c01.png",
+    badgeScale: 1.5,
     facts: { questions: "65", duration: "90 minutes", passingScore: "700 of 1,000", fee: "$100" },
     examGuideUrl:
       "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html",
@@ -151,6 +163,7 @@ const CERTS: CertInput[] = [
     level: "Associate",
     status: "planned",
     badgeImage: "/brand/badges/saa-c03.png",
+    badgeScale: 1.5,
     facts: { questions: "65", duration: "130 minutes", passingScore: "720 of 1,000", fee: "$150" },
     examGuideUrl:
       "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html",
@@ -209,6 +222,7 @@ const CERTS: CertInput[] = [
     level: "Associate",
     status: "planned",
     badgeImage: "/brand/badges/terraform-associate.png",
+    badgeScale: 1.9,
     facts: { questions: NP, duration: "1 hour", passingScore: NP, fee: "$70.50" },
     examGuideUrl: "https://developer.hashicorp.com/certifications/terraform-associate",
     domains: [

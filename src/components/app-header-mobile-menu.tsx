@@ -17,11 +17,9 @@ type NavLink = { label: string; href: string }
 
 export function AppHeaderMobileMenu({
   links,
-  search,
   authSlot,
 }: {
   links: NavLink[]
-  search: React.ReactNode
   authSlot: React.ReactNode
 }) {
   const [open, setOpen] = useState(false)
@@ -33,7 +31,7 @@ export function AppHeaderMobileMenu({
           <Button
             variant="ghost"
             size="icon"
-            className="ml-auto md:hidden"
+            className="ml-auto size-11 text-current md:hidden"
             aria-label="Open menu"
           />
         }
@@ -44,7 +42,6 @@ export function AppHeaderMobileMenu({
         <SheetHeader>
           <SheetTitle>ExamOps</SheetTitle>
         </SheetHeader>
-        <div className="px-4">{search}</div>
         <div className="flex flex-col gap-1 px-4">
           {links.map((link) => (
             <Link

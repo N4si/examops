@@ -1,3 +1,4 @@
+import { VendorLogo } from "@/components/ui-x/brand-images"
 import { VENDORS, type VendorId } from "@/lib/catalog"
 import { cn } from "@/lib/utils"
 
@@ -27,15 +28,7 @@ export function VendorChip({
           : "border-border bg-white text-ink hover:border-[#CBD5E1]"
       )}
     >
-      {v?.logo && (
-        <span
-          aria-hidden="true"
-          className="inline-flex h-[22px] items-center rounded bg-white px-0.5"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={v.logo} alt="" style={{ height: 16, width: "auto" }} className="max-w-[44px] object-contain" />
-        </span>
-      )}
+      {vendor && <VendorLogo vendor={vendor} onDark={pressed} height={18} className="pointer-events-none" decorative />}
       {label ?? v?.name ?? "All"}
     </button>
   )

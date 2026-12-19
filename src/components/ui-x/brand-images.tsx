@@ -10,15 +10,19 @@ export function VendorLogo({
   onDark = false,
   className,
   height = 24,
+  decorative = false,
 }: {
   vendor: VendorId
   onDark?: boolean
   className?: string
   height?: number
+  /** Next to the vendor's name already: hide from assistive tech. */
+  decorative?: boolean
 }) {
   const v = VENDORS[vendor]
   const src = onDark ? (v.logoOnDark ?? v.logo) : v.logo
   const needsPlate = onDark && !v.logoOnDark && Boolean(v.logo)
+  const scale = v.displayScale ?? 1
 
   if (!src) {
     return (
@@ -46,8 +50,13 @@ export function VendorLogo({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
-        alt={`${v.name} logo`}
-        style={{ height, width: "auto" }}
+        alt={decorative ? "" : `${v.name} logo`}
+        style={{
+          height: Math.round(height * scale),
+          width: "auto",
+          // Keep the layout box at `height` even when the image is scaled up.
+          marginBlock: -Math.round((height * (scale - 1)) / 2),
+        }}
         className="max-w-[140px] object-contain"
         loading="lazy"
       />
@@ -63,23 +72,29 @@ export function CertBadge({
   onDark = false,
   className,
 }: {
-  cert: Pick<CatalogCert, "code" | "name" | "badgeImage">
+  cert: Pick<CatalogCert, "code" | "name" | "badgeImage" | "badgeScale">
   size?: number
   onDark?: boolean
   className?: string
 }) {
   if (cert.badgeImage) {
+    const scale = cert.badgeScale ?? 1
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={cert.badgeImage}
-        alt={`${cert.name} badge`}
-        width={size}
-        height={size}
-        className={cn("shrink-0 object-contain", className)}
+      <span
+        className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl", className)}
         style={{ width: size, height: size }}
-        loading="lazy"
-      />
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={cert.badgeImage}
+          alt={`${cert.name} badge`}
+          width={size}
+          height={size}
+          className="max-w-none object-contain"
+          style={{ width: size * scale, height: size * scale }}
+          loading="lazy"
+        />
+      </span>
     )
   }
   return (
