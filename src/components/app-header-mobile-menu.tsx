@@ -12,7 +12,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { ThemeToggle } from "@/components/theme-toggle"
 
 type NavLink = { label: string; href: string }
 
@@ -59,10 +58,6 @@ export function AppHeaderMobileMenu({
           ))}
         </div>
         <div className="mt-auto flex flex-col gap-2 p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-sm text-muted-foreground">Theme</span>
-            <ThemeToggle />
-          </div>
           {authSlot}
         </div>
       </SheetContent>

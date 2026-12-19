@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button"
 import { LogoMark } from "@/components/brand/logo-mark"
 import { AppHeaderMobileMenu } from "@/components/app-header-mobile-menu"
 import { UserMenu } from "@/components/marketing/user-menu"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { auth, signOutAction } from "@/lib/auth"
 
 const SIGNED_OUT_LINKS = [
@@ -79,7 +78,6 @@ export async function AppHeader() {
         <HeaderSearch className="ml-auto hidden w-full max-w-xs md:block" />
 
         <div className="hidden items-center gap-2 md:flex">
-          <ThemeToggle />
           {authSlot}
         </div>
 
