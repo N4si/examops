@@ -17,7 +17,12 @@ import {
   type PracticeFeedback,
 } from "@/lib/exam-grading"
 import { recordAttempt } from "@/lib/exam-persistence"
+import { gatePracticeAnswer, PRACTICE_ANSWER_RATE_LIMIT } from "@/lib/practice-answer-gate"
 import { prisma } from "@/lib/prisma"
+import { createInMemoryRateLimiter } from "@/lib/rate-limit"
+
+// Per-user limit on answer checks. In-memory, so it is per server instance.
+const practiceAnswerLimiter = createInMemoryRateLimiter(PRACTICE_ANSWER_RATE_LIMIT)
 
 function toGradableQuestion(q: Question): GradableQuestion {
   return {
@@ -38,6 +43,10 @@ export type PracticeAnswerResult =
 export async function checkPracticeAnswer(
   input: PracticeAnswerInput
 ): Promise<PracticeAnswerResult> {
+  const session = await auth()
+  const gate = gatePracticeAnswer(session?.user?.id, practiceAnswerLimiter)
+  if (!gate.ok) return gate
+
   const parsed = practiceAnswerSchema.safeParse(input)
   if (!parsed.success) return { ok: false, error: "Invalid answer" }
 

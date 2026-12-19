@@ -28,6 +28,7 @@ import {
 } from "@/components/practice-exam-summary"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import type { PracticeFeedback } from "@/lib/exam-grading"
+import { SIGN_IN_REQUIRED_ERROR } from "@/lib/practice-answer-gate"
 import { cn } from "@/lib/utils"
 
 export type PracticeQuestion = {
@@ -114,7 +115,9 @@ export function PracticeExam({
   // Practice-mode feedback per question, filled in by the server on submit.
   const [feedback, setFeedback] = useState<Record<string, PracticeFeedback>>({})
   const [checkingAnswer, setCheckingAnswer] = useState(false)
-  const [checkError, setCheckError] = useState(false)
+  const [checkError, setCheckError] = useState<string | null>(null)
+  // Set when the server says the session is gone (e.g. it expired mid-attempt).
+  const [signInRequired, setSignInRequired] = useState(false)
   const [submittingExam, setSubmittingExam] = useState(false)
   const [submitError, setSubmitError] = useState(false)
   // Guards against a double submit (e.g. the auto-submit effect re-firing on
@@ -207,7 +210,7 @@ export function PracticeExam({
   function goToIndex(index: number) {
     if (index < 0 || index >= activeQuestions.length) return
     setCurrentIndex(index)
-    setCheckError(false)
+    setCheckError(null)
   }
 
   function toggleOption(option: string) {
@@ -238,13 +241,17 @@ export function PracticeExam({
     const q = activeQuestions[currentIndex]
     if (checkingAnswer) return
     setCheckingAnswer(true)
-    setCheckError(false)
+    setCheckError(null)
     try {
       const result = await checkPracticeAnswer({
         questionId: q.id,
         selected: getAnswerState(q.id).selected,
       })
-      if (!result.ok) throw new Error(result.error)
+      if (!result.ok) {
+        if (result.error === SIGN_IN_REQUIRED_ERROR) setSignInRequired(true)
+        else setCheckError(result.error)
+        return
+      }
       setFeedback((current) => ({
         ...current,
         [q.id]: {
@@ -259,7 +266,7 @@ export function PracticeExam({
         [q.id]: { ...(current[q.id] ?? { selected: [], showDetailed: false }), submitted: true },
       }))
     } catch {
-      setCheckError(true)
+      setCheckError("Couldn't check your answer. Please try again.")
     } finally {
       setCheckingAnswer(false)
     }
@@ -297,7 +304,7 @@ export function PracticeExam({
     setElapsedSeconds(0)
     setSaveState("idle")
     setFeedback({})
-    setCheckError(false)
+    setCheckError(null)
     setSubmitError(false)
   }
 
@@ -343,10 +350,13 @@ export function PracticeExam({
     )
   }
 
+  const mustSignInToCheck = !isSignedIn || signInRequired
+  const signInHref = `/login?callbackUrl=${encodeURIComponent(`/practice/${setId}`)}`
+
   const signInBanner = !isSignedIn && (
     <div className="mb-4 flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-4 py-2 text-sm text-muted-foreground">
       <span>Sign in to save your progress.</span>
-      <Link href="/login" className="font-medium text-brand hover:underline">
+      <Link href={signInHref} className="font-medium text-brand hover:underline">
         Sign in
       </Link>
     </div>
@@ -597,10 +607,15 @@ export function PracticeExam({
                 </div>
               )}
 
-              {checkError && (
-                <p className="text-sm text-destructive">
-                  Couldn&apos;t check your answer. Please try again.
-                </p>
+              {checkError && <p className="text-sm text-destructive">{checkError}</p>}
+
+              {mode === "practice" && mustSignInToCheck && (
+                <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
+                  <span>Sign in to check your answers and see explanations.</span>
+                  <Link href={signInHref} className="font-medium text-brand hover:underline">
+                    Sign in
+                  </Link>
+                </div>
               )}
             </CardContent>
             <CardFooter className="justify-between gap-2">
@@ -612,7 +627,7 @@ export function PracticeExam({
                 Previous
               </Button>
               <div className="flex gap-2">
-                {mode === "practice" && !answerState.submitted && (
+                {mode === "practice" && !answerState.submitted && !mustSignInToCheck && (
                   <Button
                     onClick={() => void handleSubmitAnswer()}
                     disabled={answerState.selected.length === 0 || checkingAnswer}
