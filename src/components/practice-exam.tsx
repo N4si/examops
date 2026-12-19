@@ -28,7 +28,7 @@ import {
 } from "@/components/practice-exam-summary"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import type { PracticeFeedback } from "@/lib/exam-grading"
-import { SIGN_IN_REQUIRED_ERROR } from "@/lib/practice-answer-gate"
+import { SIGN_IN_TO_CHECK_ERROR, SIGN_IN_TO_SUBMIT_ERROR } from "@/lib/signed-in-gate"
 import { cn } from "@/lib/utils"
 
 export type PracticeQuestion = {
@@ -118,6 +118,8 @@ export function PracticeExam({
   const [checkError, setCheckError] = useState<string | null>(null)
   // Set when the server says the session is gone (e.g. it expired mid-attempt).
   const [signInRequired, setSignInRequired] = useState(false)
+  // Set when a signed-out user tries to submit an exam.
+  const [submitNeedsSignIn, setSubmitNeedsSignIn] = useState(false)
   const [submittingExam, setSubmittingExam] = useState(false)
   const [submitError, setSubmitError] = useState(false)
   // Guards against a double submit (e.g. the auto-submit effect re-firing on
@@ -134,6 +136,12 @@ export function PracticeExam({
 
   async function finalizeExam() {
     if (submittingRef.current || !examStartedAt) return
+    // Grading needs a session; don't send answers just to get an error back.
+    if (!isSignedIn || signInRequired) {
+      setSubmitNeedsSignIn(true)
+      setPhase("review")
+      return
+    }
     submittingRef.current = true
     setSubmittingExam(true)
     setSubmitError(false)
@@ -150,7 +158,16 @@ export function PracticeExam({
         startedAt: examStartedAt.toISOString(),
         answers: submittedAnswers,
       })
-      if (!result.ok) throw new Error(result.error)
+      if (!result.ok) {
+        if (result.error === SIGN_IN_TO_SUBMIT_ERROR) {
+          setSignInRequired(true)
+          setSubmitNeedsSignIn(true)
+        } else {
+          setSubmitError(true)
+        }
+        setPhase("review")
+        return
+      }
 
       // Keep the summary in this attempt's shuffled order, as before.
       const position = new Map(activeQuestions.map((q, i) => [q.id, i]))
@@ -248,7 +265,7 @@ export function PracticeExam({
         selected: getAnswerState(q.id).selected,
       })
       if (!result.ok) {
-        if (result.error === SIGN_IN_REQUIRED_ERROR) setSignInRequired(true)
+        if (result.error === SIGN_IN_TO_CHECK_ERROR) setSignInRequired(true)
         else setCheckError(result.error)
         return
       }
@@ -306,6 +323,7 @@ export function PracticeExam({
     setFeedback({})
     setCheckError(null)
     setSubmitError(false)
+    setSubmitNeedsSignIn(false)
   }
 
   // Keyboard shortcuts: 1-4 select options, F flag, N/P navigate, ? shows help.
@@ -352,6 +370,17 @@ export function PracticeExam({
 
   const mustSignInToCheck = !isSignedIn || signInRequired
   const signInHref = `/login?callbackUrl=${encodeURIComponent(`/practice/${setId}`)}`
+
+  function signInPrompt(message: string) {
+    return (
+      <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
+        <span>{message}</span>
+        <Link href={signInHref} className="font-medium text-brand hover:underline">
+          Sign in
+        </Link>
+      </div>
+    )
+  }
 
   const signInBanner = !isSignedIn && (
     <div className="mb-4 flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-4 py-2 text-sm text-muted-foreground">
@@ -431,7 +460,13 @@ export function PracticeExam({
 
     return (
       <>
-        {signInBanner}
+        {submitNeedsSignIn ? (
+          <div className="mb-4">
+            {signInPrompt("Sign in to submit your exam and see your results.")}
+          </div>
+        ) : (
+          signInBanner
+        )}
         {submitError && (
           <p className="mb-4 text-sm text-destructive">
             Couldn&apos;t submit your exam. Please try again.
@@ -609,14 +644,9 @@ export function PracticeExam({
 
               {checkError && <p className="text-sm text-destructive">{checkError}</p>}
 
-              {mode === "practice" && mustSignInToCheck && (
-                <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
-                  <span>Sign in to check your answers and see explanations.</span>
-                  <Link href={signInHref} className="font-medium text-brand hover:underline">
-                    Sign in
-                  </Link>
-                </div>
-              )}
+              {mode === "practice" &&
+                mustSignInToCheck &&
+                signInPrompt("Sign in to check your answers and see explanations.")}
             </CardContent>
             <CardFooter className="justify-between gap-2">
               <Button
