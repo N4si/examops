@@ -265,3 +265,28 @@ export const CATALOG: CatalogCert[] = CERTS.map((c) => ({
 export function getCatalogCert(slug: string): CatalogCert | undefined {
   return CATALOG.find((c) => c.slug === slug)
 }
+
+// Maps Certification.logoSlug (database) to a catalog vendor.
+const SLUG_TO_VENDOR: Record<string, VendorId> = {
+  aws: "aws",
+  azure: "azure",
+  gcp: "google-cloud",
+  "google-cloud": "google-cloud",
+  kubernetes: "cncf",
+  cncf: "cncf",
+  hashicorp: "hashicorp",
+  terraform: "hashicorp",
+}
+
+export function vendorIdForSlug(slug: string): VendorId | undefined {
+  return Object.hasOwn(SLUG_TO_VENDOR, slug) ? SLUG_TO_VENDOR[slug] : undefined
+}
+
+/**
+ * Key for matching free-text domain names (study notes, seeded questions) to
+ * the official domains: ignores case, punctuation and spacing, so
+ * "Billing, Pricing and Support" matches "Billing, Pricing, and Support".
+ */
+export function domainKey(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "")
+}

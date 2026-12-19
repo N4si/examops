@@ -7,7 +7,7 @@ import { CertBadge, VendorLogo } from "@/components/ui-x/brand-images"
 import { ButtonX } from "@/components/ui-x/button"
 import { EmptyStateX } from "@/components/ui-x/empty-state"
 import { StatusPill } from "@/components/ui-x/status-pill"
-import { VENDORS, getCatalogCert, type CatalogCert } from "@/lib/catalog"
+import { VENDORS, domainKey, getCatalogCert, type CatalogCert } from "@/lib/catalog"
 import { prisma } from "@/lib/prisma"
 
 const NOT_PUBLISHED = "Not published"
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const cert = getCatalogCert(params.slug)
   if (!cert) return {}
   return {
-    title: `${cert.name} (${cert.code}) | ExamOps`,
+    title: `${cert.name} (${cert.code})`,
     description: `Study path, official exam domains and practice exams for ${cert.name} (${cert.code}).`,
   }
 }
@@ -148,7 +148,7 @@ export default async function CertDetailPage({ params }: { params: { slug: strin
 
           <ol className="flex flex-col">
             {cert.domains.map((domain, i) => {
-              const domainNotes = notes.filter((n) => n.domain === domain.name)
+              const domainNotes = notes.filter((n) => domainKey(n.domain) === domainKey(domain.name))
               return (
                 <li key={domain.name} className="flex gap-[18px]">
                   <div className="flex flex-col items-center">

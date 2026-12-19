@@ -7,7 +7,7 @@ import { CATALOG } from "@/lib/catalog"
 import { prisma } from "@/lib/prisma"
 
 export const metadata: Metadata = {
-  title: "Certifications | ExamOps",
+  title: "Certifications",
   description:
     "Find your certification. Search by exam name or code, or filter by vendor and level. Every certification starts with free sample questions.",
 }

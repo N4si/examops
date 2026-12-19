@@ -1,28 +1,24 @@
-import { VENDORS, type VendorId } from "@/lib/catalog"
+import { VendorLogo as BrandVendorLogo } from "@/components/ui-x/brand-images"
+import { vendorIdForSlug } from "@/lib/catalog"
 
-// Maps Certification.logoSlug (database) to the official vendor logos in
-// public/brand/vendors (see public/brand/SOURCES.md). Vendors without an
-// official file get a neutral placeholder; we never draw vendor logos.
-const SLUG_TO_VENDOR: Record<string, VendorId> = {
-  aws: "aws",
-  azure: "azure",
-  gcp: "google-cloud",
-  "google-cloud": "google-cloud",
-  kubernetes: "cncf",
-  cncf: "cncf",
-  hashicorp: "hashicorp",
-  terraform: "hashicorp",
-}
+export { vendorIdForSlug }
 
-export function vendorIdForSlug(slug: string): VendorId | undefined {
-  return SLUG_TO_VENDOR[slug]
-}
-
-/** Official vendor logo at a given height (logos are wordmarks, so width varies). */
-export function VendorLogo({ slug, size = 24 }: { slug: string; size?: number }) {
+/**
+ * Official vendor logo at a given height (logos are wordmarks, so width
+ * varies). Pass onDark on Midnight pages: it uses the vendor's dark file, or
+ * a white plate when the vendor publishes none.
+ */
+export function VendorLogo({
+  slug,
+  size = 24,
+  onDark = false,
+}: {
+  slug: string
+  size?: number
+  onDark?: boolean
+}) {
   const id = vendorIdForSlug(slug)
-  const v = id ? VENDORS[id] : undefined
-  if (!v?.logo) {
+  if (!id) {
     return (
       <div
         className="shrink-0 rounded-full bg-muted"
@@ -31,14 +27,5 @@ export function VendorLogo({ slug, size = 24 }: { slug: string; size?: number })
       />
     )
   }
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={v.logo}
-      alt={`${v.name} logo`}
-      height={size}
-      className="shrink-0 object-contain"
-      style={{ height: size, width: "auto", maxWidth: size * 4 }}
-    />
-  )
+  return <BrandVendorLogo vendor={id} height={size} onDark={onDark} className="shrink-0" />
 }

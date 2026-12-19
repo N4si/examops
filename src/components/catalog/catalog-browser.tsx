@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useEffect, useMemo, useRef, useState } from "react"
+import { usePathname, useSearchParams } from "next/navigation"
 import { SearchX } from "lucide-react"
 
 import { ButtonX } from "@/components/ui-x/button"
@@ -31,7 +31,6 @@ export function CatalogBrowser({
   certs: CatalogCert[]
   stats: Record<string, CertCardStats>
 }) {
-  const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const query = useMemo(() => parseCatalogQuery(searchParams, VENDOR_ORDER), [searchParams])
@@ -39,10 +38,23 @@ export function CatalogBrowser({
   // The search box keeps its own text so typing isn't interrupted by the
   // URL round-trip; it follows the URL when it changes elsewhere (back button).
   const [text, setText] = useState(query.q)
-  useEffect(() => setText(query.q), [query.q])
+  const lastWrittenQ = useRef(query.q)
+  useEffect(() => {
+    if (query.q !== lastWrittenQ.current) {
+      lastWrittenQ.current = query.q
+      setText(query.q)
+    }
+  }, [query.q])
+
+  // history.replaceState updates useSearchParams (Next 14.1+) without a
+  // server round trip: filtering stays entirely in the browser.
+  function replaceUrl(search: string) {
+    window.history.replaceState(null, "", `${pathname}${search}`)
+  }
 
   function update(next: Partial<CatalogQuery>) {
-    router.replace(`${pathname}${toCatalogSearch({ ...query, ...next })}`, { scroll: false })
+    if (next.q !== undefined) lastWrittenQ.current = next.q.trim().slice(0, 100)
+    replaceUrl(toCatalogSearch({ ...query, ...next }))
   }
 
   function toggleLevel(level: CertLevel) {
@@ -155,7 +167,11 @@ export function CatalogBrowser({
             description="Try another vendor or level, or clear the search."
             action={
               filtered ? (
-                <ButtonX variant="secondary" size="sm" onClick={() => router.replace(pathname, { scroll: false })}>
+                <ButtonX variant="secondary" size="sm" onClick={() => {
+                    lastWrittenQ.current = ""
+                    setText("")
+                    replaceUrl("")
+                  }}>
                   Clear filters
                 </ButtonX>
               ) : undefined

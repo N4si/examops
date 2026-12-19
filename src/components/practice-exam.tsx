@@ -588,7 +588,7 @@ export function PracticeExam({
             )}
 
             <div
-              role="group"
+              role={isMultiSelect ? "group" : "radiogroup"}
               aria-labelledby="question-text"
               className="flex flex-col gap-3"
             >
@@ -609,7 +609,8 @@ export function PracticeExam({
                   <button
                     key={option}
                     type="button"
-                    aria-pressed={isSelected}
+                    role={isMultiSelect ? "checkbox" : "radio"}
+                    aria-checked={isSelected}
                     aria-disabled={showFeedback || undefined}
                     onClick={() => {
                       if (!showFeedback) toggleOption(option)
@@ -630,7 +631,7 @@ export function PracticeExam({
                         "inline-flex size-7 shrink-0 items-center justify-center rounded-md text-[13px]",
                         state === "idle" && "border border-input text-[#64748B]",
                         state === "selected" && "bg-signal text-white",
-                        state === "correct" && "bg-correct text-white",
+                        state === "correct" && "bg-[#15803D] text-white",
                         state === "incorrect" && "bg-incorrect text-white"
                       )}
                     >

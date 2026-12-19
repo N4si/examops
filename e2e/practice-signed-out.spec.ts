@@ -12,12 +12,13 @@ test.describe("practice player, signed out", () => {
   })
 
   test("keyboard answers and moves, but checking needs sign-in", async ({ page }) => {
-    const options = page.getByRole("group", { name: /.+/ }).filter({ has: page.locator("button[aria-pressed]") }).getByRole("button")
+    // Single-answer questions are a radiogroup; multi-answer ones use checkboxes.
+    const options = page.locator('[role="radiogroup"] [role="radio"], [role="group"] [role="checkbox"]')
     const first = options.first()
-    await expect(first).toHaveAttribute("aria-pressed", "false")
+    await expect(first).toHaveAttribute("aria-checked", "false")
 
     await page.keyboard.press("1")
-    await expect(first).toHaveAttribute("aria-pressed", "true")
+    await expect(first).toHaveAttribute("aria-checked", "true")
 
     await expect(page.getByText("Sign in to check your answers and see explanations.")).toBeVisible()
     const signIn = page.getByRole("link", { name: "Sign in", exact: true })

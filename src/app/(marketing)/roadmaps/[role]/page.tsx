@@ -86,7 +86,7 @@ export default async function RoleRoadmapPage({ params }: { params: { role: stri
                       className="block rounded-xl border border-border p-4 transition-colors hover:border-foreground/20"
                     >
                       <div className="flex items-center gap-2">
-                        <VendorLogo slug={cert.logoSlug} size={20} />
+                        <VendorLogo slug={cert.logoSlug} size={20} onDark />
                         <span className="text-xs text-muted-foreground uppercase">
                           {cert.vendor}
                         </span>
@@ -97,7 +97,7 @@ export default async function RoleRoadmapPage({ params }: { params: { role: stri
                   ) : (
                     <div className="rounded-xl border border-dashed border-border p-4 opacity-70">
                       <div className="flex items-center gap-2">
-                        <VendorLogo slug={cert.logoSlug} size={20} />
+                        <VendorLogo slug={cert.logoSlug} size={20} onDark />
                         <span className="text-xs text-muted-foreground uppercase">
                           {cert.vendor}
                         </span>

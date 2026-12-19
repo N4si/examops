@@ -21,7 +21,7 @@ function cellLabel(i: number, s: NavigatorQuestionStatus) {
 
 // Question grid (docs/design/final/practice.html): 8 columns, green/red once
 // checked in practice mode, Signal tint once answered in exam mode, amber ring
-// when flagged, ink outline on the current question.
+// when flagged, ink ring on the current question (outline is left for focus).
 export function PracticeExamNavigator({
   statuses,
   currentIndex,
@@ -61,8 +61,8 @@ export function PracticeExamNavigator({
                 s.result === "incorrect" && "bg-[#FEE2E2] font-semibold text-[#991B1B]",
                 !s.result && s.answered && "bg-signal-soft font-semibold text-signal-link",
                 !s.result && !s.answered && "border border-border text-[#64748B]",
-                s.flagged && "ring-2 ring-flag ring-inset",
-                i === currentIndex && "outline-2 outline-offset-1 outline-ink"
+                s.flagged && "ring-2 ring-[#B45309] ring-inset",
+                i === currentIndex && "shadow-[0_0_0_2px_#fff,0_0_0_4px_#0F172A]"
               )}
             >
               {i + 1}
@@ -95,7 +95,7 @@ export function PracticeExamNavigator({
         </li>
         {flagged > 0 && (
           <li className="flex items-center gap-2">
-            <span aria-hidden="true" className="size-2.5 rounded-[3px] ring-2 ring-flag ring-inset" />
+            <span aria-hidden="true" className="size-2.5 rounded-[3px] ring-2 ring-[#B45309] ring-inset" />
             Flagged · {flagged}
           </li>
         )}

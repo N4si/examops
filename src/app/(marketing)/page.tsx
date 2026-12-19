@@ -9,7 +9,7 @@ import { VENDOR_ORDER, getCatalogCert } from "@/lib/catalog"
 import { prisma } from "@/lib/prisma"
 
 export const metadata: Metadata = {
-  title: "ExamOps: know you're ready before exam day",
+  title: { absolute: "ExamOps: know you're ready before exam day" },
   description:
     "Study notes, drills and full mock exams for cloud, DevOps, Kubernetes and AI certifications. Every answer explained.",
 }
