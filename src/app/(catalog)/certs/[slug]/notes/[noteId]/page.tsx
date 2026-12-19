@@ -31,7 +31,7 @@ export default async function StudyNotePage({
         {note.title}
       </h1>
 
-      <div className="prose prose-slate prose-lg prose-a:text-link hover:prose-a:text-link-hover mt-8 max-w-none">
+      <div className="prose prose-slate prose-lg prose-a:text-link prose-a:hover:text-link-hover mt-8 max-w-none">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{note.contentMd}</ReactMarkdown>
       </div>
     </article>

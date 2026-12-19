@@ -44,6 +44,18 @@ test.describe("practice player, signed out", () => {
     await expect(flag).toHaveAttribute("aria-pressed", "false")
   })
 
+  test("arrow keys inside the answer radiogroup move between options, not questions", async ({ page }) => {
+    const radios = page.locator('[role="radiogroup"] [role="radio"]')
+    test.skip((await radios.count()) === 0, "first question is multi-select")
+    await radios.first().focus()
+    await page.keyboard.press("ArrowDown")
+    await expect(radios.nth(1)).toHaveAttribute("aria-checked", "true")
+    await expect(radios.nth(1)).toBeFocused()
+    await expect(page.getByText("Question 1 of 65")).toBeVisible()
+    await page.keyboard.press("ArrowUp")
+    await expect(radios.first()).toHaveAttribute("aria-checked", "true")
+  })
+
   test("ArrowLeft on the first question stays on question 1", async ({ page }) => {
     await page.keyboard.press("ArrowLeft")
     await expect(page.getByText("Question 1 of 65")).toBeVisible()

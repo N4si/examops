@@ -21,7 +21,7 @@ import {
 
 /**
  * Catalog search and filters. All state lives in the URL query (?q, vendor,
- * level, available) so filtered views can be shared and the back button works.
+ * level, available) so filtered views can be shared; filters replace the history entry.
  * Filtering runs in the browser; the list is the typed catalog config.
  */
 export function CatalogBrowser({

@@ -12,10 +12,13 @@ export function VendorLogo({
   slug,
   size = 24,
   onDark = false,
+  decorative = false,
 }: {
   slug: string
   size?: number
   onDark?: boolean
+  /** Shown next to the vendor's name: hide the logo from screen readers. */
+  decorative?: boolean
 }) {
   const id = vendorIdForSlug(slug)
   if (!id) {
@@ -27,5 +30,5 @@ export function VendorLogo({
       />
     )
   }
-  return <BrandVendorLogo vendor={id} height={size} onDark={onDark} className="shrink-0" />
+  return <BrandVendorLogo vendor={id} height={size} onDark={onDark} decorative={decorative} className="shrink-0" />
 }

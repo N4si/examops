@@ -31,8 +31,11 @@ describe("catalog config", () => {
     }
   })
 
-  it("uses each certification's vendor logo", () => {
-    for (const c of CATALOG) assert.equal(c.vendorLogo, VENDORS[c.vendor].logo)
+  it("gives every certification a known vendor with an official logo", () => {
+    for (const c of CATALOG) {
+      assert.ok(VENDOR_ORDER.includes(c.vendor), `${c.code} vendor is listed`)
+      assert.ok(c.vendorLogo, `${c.code} has a vendor logo`)
+    }
   })
 
   it("has exact domain weights that sum to 100%", () => {

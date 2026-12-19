@@ -342,6 +342,21 @@ export function PracticeExam({
 
       const q = activeQuestions[currentIndex]
       const key = e.key.toLowerCase()
+
+      // Inside the answer radiogroup, arrow keys move between options and
+      // select them (standard radio behaviour) instead of changing question.
+      const radio = target?.closest('[role="radio"]')
+      if (radio && ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+        const radios = Array.from(
+          radio.closest('[role="radiogroup"]')?.querySelectorAll<HTMLElement>('[role="radio"]') ?? []
+        )
+        const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1
+        const next = (radios.indexOf(radio as HTMLElement) + step + radios.length) % radios.length
+        e.preventDefault()
+        radios[next]?.focus()
+        toggleOption(q.options[next])
+        return
+      }
       if (e.key >= "1" && e.key <= "9") {
         const idx = Number(e.key) - 1
         if (idx < q.options.length) toggleOption(q.options[idx])

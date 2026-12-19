@@ -94,7 +94,7 @@ export default async function RoadmapsHubPage() {
               >
                 <div className="flex flex-col gap-1.5 p-4">
                   <div className="flex items-center gap-2">
-                    <VendorLogo slug={cert.logoSlug} size={20} onDark />
+                    <VendorLogo slug={cert.logoSlug} size={20} onDark decorative />
                     <span className="text-xs text-muted-foreground uppercase">
                       {cert.vendor}
                     </span>
